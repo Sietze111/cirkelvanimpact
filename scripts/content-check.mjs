@@ -21,7 +21,10 @@ const required = [
   'src/content/navigation.ts',
   'src/content/home.ts',
   'src/content/product.ts',
-  'src/content/method.ts',
+  'src/content/circle.ts',
+  'src/content/practice.ts',
+  'src/content/worksheets.ts',
+  'src/content/experiences.ts',
   'src/content/reviews.ts',
   'src/content/about.ts',
   'src/content/teams.ts',
@@ -46,7 +49,9 @@ for (const path of required) {
 const routes = new Set([
   '/',
   '/het-boek',
-  '/de-methode',
+  '/de-cirkel',
+  '/werkbladen',
+  '/ervaringen',
   '/reviews',
   '/over-iepe',
   '/voor-teams',
@@ -94,10 +99,18 @@ for (const file of sourceFiles) {
   }
 }
 
-const contentFiles = sourceFiles.filter((file) => file.includes(`${sep}content${sep}`))
+const contentFiles = sourceFiles.filter((file) =>
+  file.includes(`${sep}content${sep}`)
+)
 const forbidden = [
   'stuurbeeld',
   'sturen als as',
+  'eerste zwakke verbinding',
+  'eerste slechte wissel',
+  'ontbrekende schakel',
+  'plek waar het lekt',
+  'zes stappen',
+  'de methode',
   'reflecteren als zesde stap',
   'zesde stap: reflecteren',
   'lorem ipsum',
@@ -115,6 +128,34 @@ for (const file of contentFiles) {
   }
 }
 
+const circleContent = read('src/content/circle.ts')
+for (const question of [
+  'Wat zien we?',
+  'Wat betekent dat?',
+  'Welke keuze vraagt dit?'
+]) {
+  if (!circleContent.includes(question)) {
+    failures.push(
+      `De vaste vraag "${question}" ontbreekt in src/content/circle.ts.`
+    )
+  }
+}
+
+const wisseltoets = 'Kan de volgende verantwoord verder, of moet die nog raden?'
+for (const file of ['src/content/circle.ts', 'src/content/home.ts']) {
+  if (!read(file).includes(wisseltoets)) {
+    failures.push(`De vaste wisseltoets ontbreekt in ${file}.`)
+  }
+}
+
+const worksheetsContent = read('src/content/worksheets.ts')
+for (const match of worksheetsContent.matchAll(/file:\s*'([^']+)'/g)) {
+  const file = match[1].replace(/^\//, '')
+  if (!exists(join('public', file))) {
+    failures.push(`Werkbladbestand ontbreekt: public/${file}`)
+  }
+}
+
 const commerce = read('src/shared/commerce.ts')
 if (!/priceCents:\s*3000\b/.test(commerce)) {
   failures.push('Prijs in src/shared/commerce.ts is niet 3000 cent (€ 30,00).')
@@ -129,7 +170,9 @@ for (const file of sourceFiles) {
   for (const match of text.matchAll(pricePattern)) {
     if (match[1].replace('.', ',') !== '30,00') {
       failures.push(
-        `Onverwachte prijs € ${match[1]} in ${file.split(sep).join('/')} (verwacht € 30,00).`
+        `Onverwachte prijs € ${match[1]} in ${file
+          .split(sep)
+          .join('/')} (verwacht € 30,00).`
       )
     }
   }
@@ -180,7 +223,9 @@ if (!exists('server/checkout.ts') || !exists('server/order-status.ts')) {
 
 const scanned = relative(root, join(root, 'src'))
 if (failures.length === 0) {
-  console.log(`Contentcheck ok — ${sourceFiles.length} bestanden in ${scanned} gecontroleerd.`)
+  console.log(
+    `Contentcheck ok — ${sourceFiles.length} bestanden in ${scanned} gecontroleerd.`
+  )
 } else {
   console.error(`Contentcheck mislukt (${failures.length}):`)
   for (const failure of failures) console.error(`  ✗ ${failure}`)

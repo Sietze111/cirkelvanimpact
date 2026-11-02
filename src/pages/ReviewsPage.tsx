@@ -9,9 +9,6 @@ import Seo from 'components/seo/Seo'
 
 export default function ReviewsPage() {
   const items = publicReviews()
-  const shareHref = `mailto:info@cirkelvanimpact.nl?subject=${encodeURIComponent(
-    reviewsContent.shareSubject
-  )}`
 
   return (
     <>
@@ -67,7 +64,7 @@ export default function ReviewsPage() {
               </p>
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
                 <Button
-                  href={shareHref}
+                  to="/ervaringen"
                   onClick={() =>
                     track('contact_click', { location: 'reviews_share' })
                   }

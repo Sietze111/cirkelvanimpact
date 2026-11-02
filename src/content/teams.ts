@@ -1,32 +1,20 @@
 export const teams = {
   eyebrow: 'Voor teams',
-  title: 'Meer dan één boek, of iets met je team?',
+  title: 'Met een team aan de slag?',
   intro:
-    'Misschien wil je het boek met een team lezen. Misschien zoek je een spreker, een nuchtere werksessie of wil je gewoon iets vragen. We kijken samen wat past. Geen standaardpakket als dat niet nodig is.',
+    'Wil je meerdere boeken bestellen of de Cirkel gebruiken bij een echte opgave? Dan kijken we eerst wat nodig is. Soms zijn boeken genoeg. Soms helpt een sessie bij de flap. Geen standaardprogramma als dat niets toevoegt.',
   options: [
     {
-      title: 'Meerdere boeken',
+      title: 'Teamboeken',
       body: 'Voor een team, directie of relatie. We stemmen aantal, levering en een eventuele factuur vooraf af.',
-      cta: 'Vraag meerdere boeken aan',
-      subject: 'Meerdere boeken De Cirkel van Impact'
+      cta: 'Vraag teamboeken aan',
+      subject: 'Teamboeken De Cirkel van Impact'
     },
     {
-      title: 'Lezing',
-      body: 'Een nuchtere introductie op de Cirkel van Impact, toegespitst op de opgave of het team dat voor je zit.',
-      cta: 'Informeer naar een lezing',
-      subject: 'Lezing De Cirkel van Impact'
-    },
-    {
-      title: 'Teamsessie',
-      body: 'Samen één echte opgave door de impactloop halen. Geen theater, wel scherp kijken en keuzes maken.',
-      cta: 'Bespreek een teamsessie',
-      subject: 'Teamsessie De Cirkel van Impact'
-    },
-    {
-      title: 'Maatwerk',
-      body: 'Iets anders nodig? Vertel wat je zoekt. We kijken eerlijk of en hoe dat past.',
-      cta: 'Leg je vraag voor',
-      subject: 'Maatwerk De Cirkel van Impact'
+      title: 'Sessie bij de flap',
+      body: 'Samen één echte opgave door de Cirkel halen. Geen theater, wel scherp kijken en één keuze maken.',
+      cta: 'Bespreek een sessie',
+      subject: 'Sessie De Cirkel van Impact'
     }
   ],
   process: {
@@ -46,11 +34,14 @@ export const teams = {
       }
     ]
   },
-  note: 'Geen standaardpakket als dat niet nodig is. Wel een eerlijk gesprek over wat de opgave en het team nodig hebben.',
+  note: 'Geen standaardprogramma als dat niets toevoegt. Wel een eerlijk gesprek over wat de opgave en het team nodig hebben.',
   cta: {
     title: 'Iets met je team of organisatie?',
     body: 'Mail Iepe met je vraag. Dan kijken we samen wat past.',
-    primary: { label: 'Mail Iepe', href: 'mailto:info@cirkelvanimpact.nl' },
+    primary: {
+      label: 'Vraag teamboeken aan',
+      href: 'mailto:info@cirkelvanimpact.nl?subject=Teamboeken%20De%20Cirkel%20van%20Impact'
+    },
     secondary: { label: 'Stel je vraag via het formulier', to: '/contact' }
   }
 }

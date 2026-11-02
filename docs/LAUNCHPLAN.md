@@ -302,7 +302,7 @@ mislukte mail of webhook een alert oplevert.
 - [ ] Definitieve omslag: 1600 × 2240 px (5:7), JPG/WebP, onder 250 kB.
       Vervang `public/images/book-cover.svg` en werk de alt-tekst bij.
 - [ ] Social preview: 1200 × 630 px per pagina (minimaal home, het boek,
-      de methode en teams).
+      de Cirkel en teams).
 - [ ] Auteursportret: 1200 × 1500 px, natuurlijk licht.
 - [ ] Foto's van het gedrukte boek: 1600 × 1067 px, voor de boekpagina en de
       sfeerbeelden.
@@ -314,24 +314,35 @@ mislukte mail of webhook een alert oplevert.
 ### 7.2 Inkijkexemplaar
 
 - [ ] Kies 6–10 pagina's: inhoudsopgave, eerste pagina van de inleiding en
-      één herkenbaar stuk uit de methode.
+      één herkenbaar stuk uit de Cirkel.
 - [ ] Maak een PDF van maximaal 2 MB, zonder e-mailgate.
 - [ ] Zet `excerpt.enabled` op `true` in `src/content/product.ts` en test de
       download op mobiel.
 - [ ] Voeg een Plausible-event `sample_download` toe.
 
-### 7.3 Boekgegevens
+### 7.3 Werkbladen en ervaringen
+
+- [ ] Lever de negen werkblad-PDF's aan in `public/downloads/` met leesbare
+      Nederlandse bestandsnamen.
+- [ ] Zet per werkblad het pad in `src/content/worksheets.ts` en draai
+      `pnpm content:check`.
+- [ ] Test het ervaringenformulier op de preview: aankomst, Reply-to,
+      toestemming en foutmeldingen.
+- [ ] Controleer dat de privacyverklaring de ervaringen noemt en dat er geen
+      opslag- of bewaartermijnclaim staat die niet is ingericht.
+
+### 7.4 Boekgegevens
 
 - [ ] Werk `src/content/product.ts` bij: aantal pagina's, ISBN, druk,
       verschijningsdatum en inhoudsopgave.
-- [ ] Gebruik één bron voor `numberOfPages`; nu staat 153 ook hardcoded in
-      `src/lib/schema.ts`.
+- [ ] Gebruik één bron voor `numberOfPages`: `product.pages` in
+      `src/content/product.ts`; `src/lib/schema.ts` leest die waarde.
 - [ ] Voeg ISBN, uitgever en `datePublished` toe aan de Book-schema.
 - [ ] Controleer de voorraadtekst en de belofte "binnen 2 werkdagen".
 - [ ] Besluit of het boek via boekhandels/CB verkocht gaat worden; zo ja,
       ISBN en handelsinformatie regelen.
 
-### 7.4 Reviews
+### 7.5 Reviews
 
 - [ ] Vraag 10–15 lezers om een quote, met expliciete toestemming voor naam,
       rol en organisatie.
@@ -342,7 +353,7 @@ mislukte mail of webhook een alert oplevert.
       hoofdmenu en de sitemap, of vervang de pagina door "Voor wie is dit
       boek". Een lege reviewpagina kost vertrouwen.
 
-### 7.5 Juridisch en bedrijfsgegevens
+### 7.6 Juridisch en bedrijfsgegevens
 
 - [ ] Vul `site.kvk`, `site.btwId` en het vestigingsadres in.
 - [ ] Zet de bedrijfsgegevens in de footer, op de juridische pagina's en in de
@@ -361,7 +372,7 @@ mislukte mail of webhook een alert oplevert.
 - [ ] Controleer de btw: 9% op boeken; verzending in dezelfde prijs. Laat de
       btw-aangifte en de inrichting door de boekhouder bevestigen.
 
-### 7.6 Orderbevestiging en factuur
+### 7.7 Orderbevestiging en factuur
 
 - [ ] Klantmail: ordernummer, datum, titel, aantal, netto, 9% btw, totaal,
       verzendadres, verkopersgegevens, KvK, btw-id en retourinformatie.
@@ -371,7 +382,7 @@ mislukte mail of webhook een alert oplevert.
       factuurgeneratie is een latere stap.
 - [ ] Retour/refund: leg de werkwijze vast en test één refund in Mollie.
 
-### 7.7 Verzending en voorraad
+### 7.8 Verzending en voorraad
 
 - [ ] Kies brievenbuspakje of pakket; houd rekening met track & trace.
 - [ ] Regel een PostNL-zakelijk account of labeltool.

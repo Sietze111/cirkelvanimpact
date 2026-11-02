@@ -48,7 +48,7 @@ export function bookSchema() {
       name: product.author
     },
     inLanguage: 'nl',
-    numberOfPages: 153,
+    numberOfPages: product.pages,
     bookFormat: 'https://schema.org/Paperback',
     image: absolute(product.cover),
     description: product.description.join(' '),

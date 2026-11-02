@@ -5,7 +5,7 @@ export const privacy: LegalContent = {
   title: 'Privacyverklaring',
   intro:
     'Deze verklaring legt uit welke gegevens De Cirkel van Impact verwerkt, waarom dat gebeurt en welke rechten je hebt.',
-  updated: '25 oktober 2026',
+  updated: '2 november 2026',
   sections: [
     {
       title: 'Wie is verantwoordelijk?',
@@ -19,6 +19,7 @@ export const privacy: LegalContent = {
       list: [
         'Bestelgegevens: naam, e-mailadres, adres, eventueel telefoonnummer, bedrijfsnaam en btw-nummer.',
         'Contactgegevens: naam, e-mailadres, eventueel organisatie en telefoonnummer, en de inhoud van je bericht.',
+        'Ervaringen die je deelt: naam, e-mailadres, eventueel organisatie, je antwoorden en je keuze over gebruik.',
         'Technische gegevens: geanonimiseerde bezoekstatistieken en foutmeldingen van de server.',
         'Betaalgegevens: de betaling wordt verwerkt door Mollie. Wij ontvangen geen volledige betaalkaart- of bankgegevens.'
       ]
@@ -28,6 +29,7 @@ export const privacy: LegalContent = {
       list: [
         'Om je bestelling te verwerken, te bezorgen en je daarover te informeren.',
         'Om je vraag te beantwoorden.',
+        'Om je ervaring te lezen en, met jouw toestemming, te gebruiken.',
         'Om te voldoen aan wettelijke verplichtingen, zoals onze administratie.',
         'Om de website technisch te laten werken en te verbeteren.'
       ]
@@ -35,8 +37,15 @@ export const privacy: LegalContent = {
     {
       title: 'Op welke grondslag?',
       paragraphs: [
-        'Voor bestellingen en contact gebruiken we de uitvoering van de overeenkomst of je toestemming. Voor administratie en beveiliging gebruiken we een wettelijke verplichting of een gerechtvaardigd belang.',
+        'Voor bestellingen en contact gebruiken we de uitvoering van de overeenkomst of je toestemming. Voor ervaringen gebruiken we je toestemming. Voor administratie en beveiliging gebruiken we een wettelijke verplichting of een gerechtvaardigd belang.',
         'Je kunt toestemming voor contact altijd intrekken door een bericht te sturen.'
+      ]
+    },
+    {
+      title: 'Ervaringen die je deelt',
+      paragraphs: [
+        'Als je via het formulier een ervaring deelt, komt die per e-mail binnen. Ik gebruik haar om te antwoorden.',
+        'Publicatie gebeurt alleen als je daar toestemming voor hebt gegeven, en volgens de keuze die je hebt gemaakt: anoniem, met naam en rol, of liever niet publiceren. Je kunt die toestemming later intrekken door een bericht te sturen.'
       ]
     },
     {
@@ -57,6 +66,7 @@ export const privacy: LegalContent = {
       list: [
         'Bestel- en factuurgegevens bewaren we zeven jaar, omdat de Belastingdienst dat voorschrijft.',
         'Contactberichten bewaren we zolang dat nodig is om je vraag af te handelen, en daarna maximaal twee jaar.',
+        'Ervaringen bewaren we zolang dat nodig is om je bericht af te handelen, en daarna maximaal twee jaar, tenzij je toestemming geeft om ze langer te gebruiken.',
         'Technische logbestanden bewaren we zo kort mogelijk, in principe niet langer dan dertig dagen.'
       ]
     },

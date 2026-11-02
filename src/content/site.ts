@@ -9,7 +9,9 @@ export const site = {
   kvk: null as string | null,
   btwId: null as string | null,
   responseTime: 'Meestal binnen twee werkdagen.',
-  tagline: 'Minder rennen. Beter verbinden.',
+  category:
+    'Een praktisch boek voor mensen die richting, verbinding en beweging moeten organiseren.',
+  tagline: 'Zie wat speelt. Kies wat nodig is. Breng beweging.',
   description:
-    'Een praktisch managementboek voor iedereen die onnodig hard moet rennen. Over zien waar de verbinding wegvalt en wat er nodig is om beweging te krijgen.'
+    'Een praktisch boek voor mensen die richting, verbinding en beweging moeten organiseren. Over één echte opgave, de eerste zwakke overgang en gerichte verbetering.'
 }

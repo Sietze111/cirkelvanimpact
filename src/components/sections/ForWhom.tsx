@@ -26,7 +26,6 @@ export default function ForWhom() {
         <SectionHeading
           eyebrow={home.forWhom.eyebrow}
           title={home.forWhom.title}
-          intro={home.forWhom.intro}
           align="center"
         />
 
@@ -43,9 +42,7 @@ export default function ForWhom() {
                 “{row.recognise}”
               </p>
               <div className="mt-5 border-t border-ink-900/10 pt-4">
-                <p className="text-sm font-medium text-ink-500">
-                  Dan helpt het boek je om
-                </p>
+                <p className="text-sm font-medium text-ink-500">Wat helpt</p>
                 <p className="mt-1 text-base leading-relaxed text-ink-700">
                   {row.helps}
                 </p>

@@ -2,12 +2,12 @@ export const contact = {
   eyebrow: 'Contact',
   title: 'Even iets vragen?',
   intro:
-    'Een vraag over het boek, meerdere exemplaren, een lezing of een teamsessie. Mail gerust. Je krijgt meestal binnen twee werkdagen antwoord.',
+    'Een vraag over het boek, meerdere exemplaren of een sessie met je team. Mail gerust. Je krijgt meestal binnen twee werkdagen antwoord.',
   responseTime: 'Meestal binnen twee werkdagen.',
   subjects: [
     'Vraag over het boek',
     'Meerdere boeken of factuur',
-    'Lezing of teamsessie',
+    'Sessie of team',
     'Iets anders'
   ],
   privacyNote:

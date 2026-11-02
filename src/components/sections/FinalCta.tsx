@@ -17,7 +17,10 @@ export default function FinalCta() {
           <h2 className="mt-4 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
             {home.final.title}
           </h2>
-          <p className="mt-5 text-lg text-ink-500">
+          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink-500">
+            {home.final.body}
+          </p>
+          <p className="mt-4 text-base text-ink-500">
             {formatPrice(commerce.priceCents)} inclusief 9% btw en verzending
             binnen Nederland.
           </p>

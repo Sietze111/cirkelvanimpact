@@ -17,6 +17,22 @@ echte JPEG en het iOS-icoon een echte PNG.
 | `favicon.svg` | Browsericoon | SVG met vierkante viewBox |
 | `apple-touch-icon.png` | iOS-startscherm | 180 × 180 px, PNG |
 
+## Werkbladen en downloads
+
+De werkbladen staan als configuratie in `src/content/worksheets.ts`. Zet een
+PDF in `public/downloads/` en verwijs ernaar met een pad als
+`/downloads/koerskaart.pdf`. Zolang `file` op `null` staat, toont de site "Nog
+niet beschikbaar" en is er geen actieve downloadknop. Gebruik leesbare
+Nederlandse bestandsnamen en toon pas een bestandsformaat of aantal pagina's
+als die informatie echt bekend is.
+
+## Zilveren boekomslag
+
+De huidige `book-cover.svg` is nog conceptmateriaal. De zilveren editie van het
+boek is nog niet als los bestand aangeleverd. Vervang de omslag pas als het
+definitieve beeld er is; zet geen "concept" of "placeholder" op de definitieve
+versie.
+
 ## 3D-boekomslag
 
 De hero en de boekpagina tonen het boek als 3D-scene in plaats van een platte

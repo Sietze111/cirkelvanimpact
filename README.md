@@ -35,7 +35,7 @@ src/shared/         Prijs, btw, voorraad, validatie en orderlogica
 src/pages/          Pagina's en routes
 src/components/     UI, layout, formulieren, media en secties
 src/lib/            Checkout, contact, analytics en structured data
-server/             Netlify Functions: checkout, contact, status en webhook
+server/             Netlify Functions: checkout, contact, ervaringen, status en webhook
 public/             Placeholders, favicon, robots.txt en sitemap.xml
 docs/               Buildplan, contentgids, assets, overdracht en livegangplan
 ```
@@ -86,11 +86,17 @@ de go-live-runbook.
 
 ## Status
 
-- Zeven hoofdpagina's, bestelflow, bedanktpagina, juridische pagina's en 404.
+- Pagina's: home, het boek, de Cirkel, werkbladen, ervaringen, over Iepe, voor
+  teams, contact, bestellen, bedankt, juridisch en 404. `/de-methode` verwijst
+  permanent door naar `/de-cirkel`.
 - De boekomslag is een 3D-scene (react-three-fiber) die pas laadt als hij in
   beeld komt, met de platte omslag als fallback. Zie
   [docs/HANDOVER.md](docs/HANDOVER.md#3d-boekomslag).
 - Demo-checkout in development; Mollie iDEAL in productie.
-- Contactformulier met honeypot, tijdscontrole en optionele Turnstile.
-- Geen reviews geplaatst zolang er geen toestemming en echte quotes zijn.
+- Contactformulier en ervaringenformulier met honeypot, tijdscontrole en
+  optionele Turnstile.
+- Werkbladen staan klaar als configuratie. Ontbrekende bestanden verschijnen
+  als "Nog niet beschikbaar", niet als actieve download.
+- Reviews blijven uit het menu en de sitemap zolang er minder dan drie echte
+  quotes met toestemming zijn. `/reviews` verwijst dan naar `/ervaringen`.
 - Alle beelden zijn placeholders; zie [docs/ASSETS.md](docs/ASSETS.md).

@@ -22,7 +22,7 @@ export default function Footer() {
   return (
     <footer className="bg-petrol-900 text-cream-50">
       <Container className="py-14 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr]">
           <div>
             <Link
               to="/"
@@ -31,9 +31,7 @@ export default function Footer() {
               De Cirkel <span className="text-coral-300">van Impact</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream-100/70">
-              Een praktisch managementboek voor iedereen die onnodig hard moet
-              rennen. Over zien waar de verbinding wegvalt en wat er nodig is om
-              beweging te krijgen.
+              {site.category}
             </p>
             <div className="mt-6 space-y-2 text-sm">
               <a

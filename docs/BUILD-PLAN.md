@@ -7,6 +7,12 @@
 **Revision:** v2 — CMS removed; content is code-managed  
 **Status:** Proposal — decisions in §4 and §21 need confirmation before implementation
 
+> **Historisch document.** Dit is het oorspronkelijke bouwplan. De site is
+> inmiddels gebouwd en inhoudelijk bijgewerkt. Gebruik
+> [HANDOVER.md](HANDOVER.md) en [CONTENT-GUIDE.md](CONTENT-GUIDE.md) voor de
+> actuele routes, terminologie en werkwijze. Waar hier nog "De methode" of
+> `/de-methode` staat, geldt nu "De Cirkel" en `/de-cirkel`.
+
 ---
 
 ## 1. Executive summary

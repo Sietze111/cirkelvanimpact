@@ -1,4 +1,4 @@
-import { method } from 'content/method'
+﻿import { circle } from 'content/circle'
 
 const cx = 280
 const cy = 280
@@ -14,18 +14,18 @@ function polar(radius: number, index: number) {
   }
 }
 
-export default function MethodRing() {
+export default function CircleRing() {
   return (
     <svg
       viewBox="0 0 560 560"
       role="img"
-      aria-label="De Cirkel van Impact: zes stappen rondom beslissen als as"
+      aria-label="De Cirkel van Impact: zes onderdelen rondom beslissen als as"
       className="h-auto w-full"
     >
       <title>De Cirkel van Impact</title>
       <desc>
-        Zes stappen rondom de as Beslissen: positioneren, vertalen, organiseren,
-        realiseren, monitoren en ontwikkelen.
+        Zes onderdelen rondom de as Beslissen: positioneren, vertalen,
+        organiseren, realiseren, monitoren en ontwikkelen.
       </desc>
 
       <circle cx={cx} cy={cy} r="214" fill="#F8F2E8" opacity="0.55" />
@@ -58,7 +58,7 @@ export default function MethodRing() {
         opacity="0.45"
       />
 
-      {method.ring.steps.map((step, index) => {
+      {circle.ring.steps.map((step, index) => {
         const node = polar(nodeRadius, index)
         const label = polar(labelRadius, index)
         const anchor =

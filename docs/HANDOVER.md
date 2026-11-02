@@ -12,32 +12,40 @@ Dit document blijft de technische naslag.
 
 ### Wat er staat
 
-- Zeven hoofdpagina's: home, het boek, de methode, reviews, over Iepe,
-  voor teams en contact.
+- Pagina's: home, het boek, de Cirkel, werkbladen, ervaringen, over Iepe,
+  voor teams, contact, bestellen, bedankt, juridisch en 404.
+- `/de-methode` verwijst zowel in de client als via Netlify permanent door naar
+  `/de-cirkel`.
 - Bestelpagina met hoeveelheid, adres, zakelijke gegevens, voorwaarden en
   iDEAL via Mollie.
 - Bedanktpagina met demo- en live-status, inclusief het opvragen van de
   betaalstatus.
 - Contactformulier met validatie, honeypot, tijdscontrole en optionele
   Cloudflare Turnstile.
+- Ervaringenformulier met gerichte velden, toestemming voor anoniem of met naam
+  publiceren, honeypot, tijdscontrole en optionele Turnstile.
+- Werkbladenpagina met negen werkbladen. Zolang een PDF ontbreekt, toont de
+  kaart "Nog niet beschikbaar" in plaats van een actieve download.
 - Juridische pagina's: privacy, voorwaarden, levering en retour, cookies.
 - 404-pagina, sitemap, robots.txt, canonical URLs, Open Graph en JSON-LD.
 - Plausible Analytics, cookieloos en alleen actief als een domein is ingesteld.
 - 3D-boekomslag in de hero en op de boekpagina, met de platte omslag als
   fallback. Zie [ASSETS.md](ASSETS.md#3d-boekomslag).
-- Netlify Functions voor checkout, orderstatus, Mollie-webhook en contact.
+- Netlify Functions voor checkout, orderstatus, Mollie-webhook, contact en
+  ervaringen.
 - Contentcheck en unittests voor prijs, btw, validatie en ordergegevens.
 
 ### Wat nog niet af is
 
 | Onderwerp | Status |
 | --- | --- |
-| Echte boekomslag, portret en sfeerbeelden | Placeholders in `public/images/` |
+| Echte boekomslag, portret en sfeerbeelden | Placeholders in `public/images/`; de zilveren omslag is nog niet aangeleverd |
 | Social preview-afbeelding | JPEG van 1200 × 630 staat klaar; vervang bij de definitieve omslag |
-| Reviews | Lijst is leeg; er zijn geen echte quotes met toestemming |
+| Reviews | Lijst is leeg; er zijn geen echte quotes met toestemming. Reviews staat daarom niet in het menu en de sitemap |
+| Werkbladen | Negen werkbladen staan in de configuratie; de PDF's ontbreken nog en zijn niet als actieve knop zichtbaar |
 | Inkijkexemplaar | Nog niet beschikbaar; UI toont een eerlijke melding |
 | KvK, btw-id en vestigingsadres | Nog niet ingevuld; wettelijk verplicht vóór livegang |
-| Boekgegevens | Controleer omvang (nu “circa 153 pagina’s”) en inhoudsopgave tegen het definitieve boek |
+| Boekgegevens | Controleer ondertitel, omvang (nu “circa 153 pagina’s”) en inhoudsopgave tegen de definitieve zilveren editie |
 | LinkedIn-URL | Controleer `https://www.linkedin.com/in/iepe-soet` |
 | Juridische teksten | Basis staat; laat ze juridisch controleren |
 | CMS | Bewust niet gebouwd; zie beslispunt hieronder |
@@ -49,14 +57,19 @@ Dit document blijft de technische naslag.
    Accepteer je dat, of moet er alsnog een lichtgewicht oplossing komen?
 2. **Prijs en verzending.** Nu € 30,00 inclusief 9% btw en verzending binnen
    Nederland. Verzending buiten Nederland is op aanvraag.
-3. **Reviews.** Er worden pas reviews getoond na expliciete toestemming. De
-   site blijft anders bewust leeg op dat punt.
+3. **Reviews.** Er worden pas reviews getoond na expliciete toestemming. Vanaf
+   drie inhoudelijk sterke quotes verschijnen Reviews in het menu en de
+   sitemap. Daarvoor verwijst `/reviews` naar `/ervaringen` en blijft de pagina
+   uit het menu.
 4. **Inkijkexemplaar.** De knop is uitgeschakeld tot er een PDF is.
-5. **LinkedIn.** De huidige URL is een aanname.
-6. **Bedrijfsgegevens.** Vul KVK, btw-id en het vestigingsadres aan. Zonder
+5. **Werkbladen.** Voeg per werkblad een PDF toe in `public/downloads/` en zet
+   het pad in `src/content/worksheets.ts`. Verzin geen bestanden.
+6. **LinkedIn.** De huidige URL is een aanname.
+7. **Bedrijfsgegevens.** Vul KVK, btw-id en het vestigingsadres aan. Zonder
    deze gegevens is de site niet compleet voor Nederlandse afstandsverkoop.
-7. **Boekgegevens.** Bevestig het aantal pagina’s en de inhoudsopgave. Pas ze
-   aan in `src/content/product.ts` en `src/lib/schema.ts` als ze afwijken.
+8. **Boekgegevens.** Bevestig ondertitel, aantal pagina’s en inhoudsopgave. Pas
+   ze aan in `src/content/product.ts`; de schema-laag gebruikt hetzelfde
+   paginanummer.
 
 ## Lokaal draaien
 
@@ -88,9 +101,9 @@ pnpm dev
 | --- | --- | --- |
 | `SITE_URL` | Ja | `https://www.cirkelvanimpact.nl`, zonder slash |
 | `MOLLIE_API_KEY` | Ja | Mollie API-sleutel; gebruik eerst `test_...` |
-| `RESEND_API_KEY` | Ja | Voor orderbevestigingen en contactberichten |
+| `RESEND_API_KEY` | Ja | Voor orderbevestigingen, contactberichten en ervaringen |
 | `CONTACT_FROM_EMAIL` | Ja | Geverifieerd afzenderadres in Resend |
-| `CONTACT_TO_EMAIL` | Ja | Ontvanger van contactberichten |
+| `CONTACT_TO_EMAIL` | Ja | Ontvanger van contactberichten en ervaringen |
 | `ORDER_NOTIFICATION_EMAIL` | Nee | Aparte ontvanger voor bestellingen |
 | `TURNSTILE_SECRET_KEY` | Nee | Servercontrole voor Turnstile |
 | `VITE_TURNSTILE_SITE_KEY` | Nee | Publieke Turnstile-sleutel |
@@ -115,9 +128,9 @@ Zodra de bron op **GitHub Actions** staat, kan die wachttijd weg.
   blijft het `/`.
 - `postbuild` maakt `dist/404.html` en `dist/.nojekyll`, zodat diepe links en
   mappen met een underscore werken.
-- GitHub Pages heeft geen serverfuncties. `/api/checkout` en `/api/contact`
-  geven daar 404; de site toont dan een melding met het e-mailadres. Gebruik
-  Pages dus als preview en Netlify voor de echte winkel.
+- GitHub Pages heeft geen serverfuncties. `/api/checkout`, `/api/contact` en
+  `/api/experience` geven daar 404; de site toont dan een melding met het
+  e-mailadres. Gebruik Pages dus als preview en Netlify voor de echte winkel.
 - Een project-site staat onder `https://<gebruiker>.github.io/<repository>/`.
   `robots.txt` en `sitemap.xml` staan dan niet op het domeinroot; voor productie
   is een eigen domein nodig.
@@ -143,11 +156,12 @@ Een aangepaste client-prijs heeft geen effect.
 2. Verifieer het domein en zet SPF en DKIM goed.
 3. Kies een afzender als
    `Cirkel van Impact <website@cirkelvanimpact.nl>`.
-4. Test contact- en orderberichten naar een echt adres.
-5. Zet `reply_to` goed; bij contact gaat het antwoord naar de afzender.
+4. Test contact-, ervaring- en orderberichten naar een echt adres.
+5. Zet `reply_to` goed; bij contact en ervaringen gaat het antwoord naar de
+   afzender.
 
-Zonder `RESEND_API_KEY` geeft het contactformulier een nette foutmelding en
-worden er geen orderbevestigingen verstuurd.
+Zonder `RESEND_API_KEY` geven het contact- en ervaringenformulier een nette
+foutmelding en worden er geen orderbevestigingen verstuurd.
 
 ## Cloudflare Turnstile (optioneel)
 
@@ -176,6 +190,12 @@ worden er geen orderbevestigingen verstuurd.
 - [ ] Bedanktpagina toont de juiste status en ordergegevens.
 - [ ] Orderbevestiging en interne melding komen aan.
 - [ ] Contactformulier verstuurt en Reply-to klopt.
+- [ ] Ervaringenformulier verstuurt, velden en toestemming komen correct aan en
+      Reply-to klopt.
+- [ ] Ontbrekende werkbladen zijn niet als actieve download klikbaar.
+- [ ] Bestaande werkbladdownloads hebben een leesbare bestandsnaam en werken op
+      mobiel.
+- [ ] `/de-methode` verwijst op productie met een 301 door naar `/de-cirkel`.
 - [ ] Foutieve invoer geeft duidelijke fouten bij de juiste velden.
 - [ ] 404 werkt voor onbekende URLs.
 - [ ] Sitemap en robots.txt zijn bereikbaar.
@@ -202,7 +222,11 @@ worden er geen orderbevestigingen verstuurd.
 - **Voorraad wordt niet automatisch afgeboekt.** Werk `stockStatus` handmatig
   bij in `src/shared/commerce.ts`.
 - **Geen CMS.** Iepe kan teksten niet zelf aanpassen.
-- **Geen reviews.** Bewust, tot er echte quotes met toestemming zijn.
+- **Geen reviews.** Bewust, tot er minstens drie echte quotes met toestemming
+  zijn. Tot dan staat Reviews niet in het menu of de sitemap en verwijst
+  `/reviews` naar `/ervaringen`.
+- **Werkbladen nog niet beschikbaar.** De configuratie staat klaar; de PDF's
+  moeten nog worden aangeleverd in `public/downloads/`.
 - **Afbeeldingen zijn placeholders.**
 - **3D-boek is decoratief.** Zonder WebGL, bij `saveData`, op 2G of bij een
   fout blijft de platte omslag staan. De scene kost circa 236 kB gzip en laadt

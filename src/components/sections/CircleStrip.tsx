@@ -1,39 +1,39 @@
+import { circle } from 'content/circle'
 import { home } from 'content/home'
-import { method } from 'content/method'
 import { classNames } from 'utils'
-import MethodRing from 'components/media/MethodRing'
+import CircleRing from 'components/media/CircleRing'
 import Button from 'components/ui/Button'
 import Container from 'components/ui/Container'
 import Section from 'components/ui/Section'
 import SectionHeading from 'components/ui/SectionHeading'
 
-export default function MethodStrip() {
+export default function CircleStrip() {
   const rows = [
-    ...method.ring.steps.map((step) => ({
+    ...circle.ring.steps.map((step) => ({
       name: step.name,
       question: step.question,
       axis: false
     })),
     {
-      name: method.ring.axis.name,
-      question: method.ring.axis.question,
+      name: circle.ring.axis.name,
+      question: circle.ring.axis.question,
       axis: true
     }
   ]
 
   return (
-    <Section tone="white" ariaLabel="De methode in één strook">
+    <Section tone="white" ariaLabel="De Cirkel in één strook">
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="mx-auto w-full max-w-md">
-            <MethodRing />
+            <CircleRing />
           </div>
 
           <div>
             <SectionHeading
-              eyebrow={home.method.eyebrow}
-              title={home.method.title}
-              intro={home.method.intro}
+              eyebrow={home.circle.eyebrow}
+              title={home.circle.title}
+              intro={home.circle.intro}
             />
 
             <ul className="mt-7 divide-y divide-ink-900/10 border-y border-ink-900/10">
@@ -65,13 +65,13 @@ export default function MethodStrip() {
               ))}
             </ul>
 
-            <p className="mt-6 font-display text-xl leading-snug text-ink-900 sm:text-2xl">
-              {home.method.closing}
+            <p className="mt-6 text-base leading-relaxed text-ink-700">
+              {home.circle.closing}
             </p>
 
             <div className="mt-6">
-              <Button to={home.method.link.to} variant="secondary">
-                {home.method.link.label}
+              <Button to={home.circle.link.to} variant="secondary">
+                {home.circle.link.label}
               </Button>
             </div>
           </div>

@@ -20,11 +20,16 @@ export default function Hero() {
           <h1 className="mt-5 max-w-2xl text-[2.65rem] leading-[1.02] sm:text-6xl lg:text-[4.2rem]">
             {home.hero.title}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-700 sm:text-xl">
-            {home.hero.intro}
-          </p>
+          <div className="mt-6 max-w-xl space-y-3 text-lg leading-relaxed text-ink-700 sm:text-xl">
+            {home.hero.intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
           <p className="mt-5 max-w-lg text-sm font-medium leading-relaxed text-ink-500">
             {home.hero.productLine}
+          </p>
+          <p className="mt-4 font-display text-xl leading-snug text-ink-900 sm:text-2xl">
+            {home.hero.subline}
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

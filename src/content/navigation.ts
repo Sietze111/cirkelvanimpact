@@ -1,12 +1,17 @@
+import { reviewsArePublic } from './reviews'
+
 export type NavItem = {
   label: string
   to: string
 }
 
+const reviewsItem: NavItem = { label: 'Reviews', to: '/reviews' }
+
 export const mainNav: NavItem[] = [
   { label: 'Het boek', to: '/het-boek' },
-  { label: 'De methode', to: '/de-methode' },
-  { label: 'Reviews', to: '/reviews' },
+  { label: 'De Cirkel', to: '/de-cirkel' },
+  { label: 'Werkbladen', to: '/werkbladen' },
+  ...(reviewsArePublic ? [reviewsItem] : []),
   { label: 'Over Iepe', to: '/over-iepe' },
   { label: 'Contact', to: '/contact' }
 ]
@@ -19,17 +24,12 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: 'De site',
     items: [
-      { label: 'Home', to: '/' },
-      ...mainNav,
-      { label: 'Voor teams', to: '/voor-teams' },
-      { label: 'Bestel het boek', to: '/bestellen' }
-    ]
-  },
-  {
-    title: 'Contact',
-    items: [
-      { label: 'Stel je vraag', to: '/contact' },
-      { label: 'Meerdere boeken', to: '/voor-teams' },
+      { label: 'Het boek', to: '/het-boek' },
+      { label: 'De Cirkel', to: '/de-cirkel' },
+      { label: 'Werkbladen', to: '/werkbladen' },
+      { label: 'Over Iepe', to: '/over-iepe' },
+      ...(reviewsArePublic ? [reviewsItem] : []),
+      { label: 'Contact', to: '/contact' },
       { label: 'Bestellen', to: '/bestellen' }
     ]
   }

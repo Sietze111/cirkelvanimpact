@@ -143,9 +143,7 @@ export default function Header() {
           >
             {site.domain}
           </a>
-          <p className="text-cream-100/55">
-            Praktisch managementboek van {site.author}
-          </p>
+          <p className="text-cream-100/55">Praktisch boek van {site.author}</p>
           <a
             href={`mailto:${site.email}`}
             className="transition hover:text-cream-50"

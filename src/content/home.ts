@@ -1,113 +1,142 @@
+import { site } from './site'
+
 export const home = {
   hero: {
     eyebrow: 'Welkom bij de Cirkel van Impact',
     title: 'Goede mensen. Mooie ambities. En toch loopt het niet.',
-    intro:
-      'De Cirkel van Impact helpt je zien waar de verbinding wegvalt en wat er nodig is om de boel weer in beweging te krijgen. Niet harder rennen. Wel beter verbinden en sturen.',
-    productLine:
-      'Een praktisch managementboek voor iedereen die onnodig hard moet rennen.',
-    primaryCta: { label: 'Bestel het boek', to: '/bestellen' },
-    secondaryCta: { label: 'Lees eerst iets meer', to: '#waarom' }
-  },
-  bookBlock: {
-    title: 'Dit is het boek.',
-    intro:
-      'Een boek om te lezen én naast een echte opgave te leggen. Met herkenbare situaties, nuchtere vragen, werkblokken en een praktische route van zichtbaar gedoe naar een gerichte verbetering.',
-    priceNote: '€ 30,00 inclusief 9% btw en verzending binnen Nederland.',
-    businessNote: 'Zakelijk bestellen en factuur mogelijk.',
-    multiNote:
-      'Meerdere exemplaren nodig? Neem contact op voor een passende afspraak.'
-  },
-  why: {
-    eyebrow: 'Waarom dit boek?',
-    title: 'Tussen de ambitie en de uitvoering zit vaak een gat.',
-    paragraphs: [
-      'Bovenin staan mooie ambities. Onderin wordt hard gewerkt. Maar ergens daartussen verdwijnt de samenhang. Mensen gaan trekken, raden en repareren wat de organisatie niet goed heeft verbonden.',
-      'Dit boek helpt je niet om nóg een systeem op te tuigen. Het helpt je om te zien waar de verbinding dun wordt, welke keuze blijft hangen en welke kleine verbetering de beweging weer sterker maakt.'
+    intro: [
+      'Niet omdat mensen niet willen. Maar omdat ergens onderweg de samenhang verloren raakt.',
+      'De Cirkel van Impact helpt je één echte opgave te volgen, terug te zoeken naar de eerste zwakke overgang en precies daar gericht te verbeteren wat het werk belemmert.'
     ],
-    impact: [
-      {
-        title: 'Het verschil buiten',
-        body: 'De impact die je met de opgave wilt maken.'
-      },
-      {
-        title: 'De impact binnen',
-        body: 'Wat de manier van werken doet met de mensen die het verschil moeten realiseren.'
-      }
-    ]
+    productLine: site.category,
+    subline: 'Zie wat speelt. Kies wat nodig is. Breng beweging.',
+    primaryCta: { label: 'Bestel het boek', to: '/bestellen' },
+    secondaryCta: { label: 'Bekijk de Cirkel', to: '/de-cirkel' }
   },
   forWhom: {
-    eyebrow: 'Voor wie?',
-    title: 'Herkent iemand dit?',
-    intro:
-      'Voor managers, project- en programmamanagers, adviseurs, beleidsmakers, teamleiders, coaches en trainers. En voor iedereen die ziet dat goede bedoelingen vastlopen in gedoe.',
+    eyebrow: 'Herkenning',
+    title: 'Dit herken ik.',
     rows: [
       {
         recognise:
           'Iedereen werkt hard, maar niemand kan goed uitleggen of het doel dichterbij komt.',
-        helps: 'voortgang, doelbereik en effectbereik uit elkaar te houden.'
+        helps: 'Houd voortgang, doelbereik en effectbereik uit elkaar.'
       },
       {
-        recognise: 'Er wordt veel besproken, maar keuzes blijven hangen.',
-        helps: 'besluitvragen, eigenaarschap en opvolging scherper te maken.'
+        recognise: 'Alles is besproken. Toch weet niemand wat is besloten.',
+        helps:
+          'Maak zichtbaar welke keuze nodig is, wie mag kiezen en wanneer het besluit terugkomt.'
       },
       {
         recognise:
-          'Een plan ziet er goed uit, maar de uitvoering moet blijven raden.',
-        helps: 'de eerste zwakke verbinding in de impactloop te vinden.'
+          'De verantwoordelijkheid is belegd. Capaciteit en mandaat nog niet.',
+        helps:
+          'Goed organiseren geeft mensen niet alleen verantwoordelijkheid, maar ook de ruimte om te leveren.'
       },
       {
         recognise: 'Goede mensen houden de boel met extra inzet overeind.',
         helps:
-          'het gedoe organisatorisch te verbeteren in plaats van persoonlijk te compenseren.'
+          'Kijk naar het werk voordat betrokken mensen organisatorische gaten persoonlijk blijven dichten.'
       }
     ]
   },
+  why: {
+    eyebrow: 'Waarom dit boek?',
+    title: 'Alles is er. Behalve de beweging.',
+    paragraphs: [
+      'Er zijn ambities, plannen, projecten, overleggen, dashboards en evaluaties. Toch komt de opgave niet vanzelf verder.',
+      'Het probleem zit vaak niet in de losse onderdelen, maar in de overdracht ertussen. De volgende ontvangt te weinig richting, betekenis, capaciteit, informatie of beslisruimte en moet opnieuw zoeken, uitleg vragen of raden.',
+      'De Cirkel van Impact helpt je zien wat ieder onderdeel moet toevoegen en of de volgende verantwoord verder kan.'
+    ],
+    wisseltoets: {
+      label: 'De wisseltoets',
+      text: 'Kan de volgende verantwoord verder, of moet die nog raden?'
+    }
+  },
+  impact: {
+    eyebrow: 'Dubbele impact',
+    title: 'Impact gaat twee kanten op.',
+    cards: [
+      {
+        number: '01',
+        title: 'Het verschil buiten',
+        body: 'Het zichtbare verschil dat je met de opgave wilt bereiken voor inwoners, klanten, gebruikers, de organisatie of de leefomgeving.'
+      },
+      {
+        number: '02',
+        title: 'Wat het werk binnen doet',
+        body: 'De manier waarop het werk is georganiseerd bepaalt of mensen hun vakmanschap kunnen gebruiken of vooral organisatorische gaten moeten dichten.'
+      }
+    ],
+    quote:
+      'Een opgave is niet werkelijk geslaagd wanneer buiten iets verbetert, terwijl binnen de rekening door goede mensen wordt betaald.'
+  },
   whatYouGet: {
     eyebrow: 'Wat krijg je?',
-    title: 'Een boek om naast een echte opgave te leggen.',
+    title: 'Een boek om naast een echte opgave te leggen',
     items: [
-      'Een scherpe diagnose met de zandloper.',
-      'De zes stappen van de Cirkel van Impact, met beslissen als as.',
-      'Per stap een nuchtere vraag en een bruikbaar bewijsstuk.',
-      'De impactloop als werkinstructie voor één echte opgave.',
-      'Zeven herkenbare patronen van gedoe.',
-      'Werkblokken, reflectievragen en praktische voorbeelden.'
+      'De zandloper om te zien waar ambitie en uitvoering elkaar kwijtraken.',
+      'De Cirkel van Impact met zes samenhangende onderdelen en beslissen als as.',
+      'Zeven praktijkverhalen die laten zien waar het echte werk schuurt.',
+      'Per onderdeel een bruikbaar bewijsstuk voor de overdracht.',
+      'De impactloop om één echte opgave te volgen.',
+      'Zeven patroonwoorden om terugkerend gedoe sneller bespreekbaar te maken.',
+      'Werkbladen om de eerste zwakke overgang en één gerichte verbetering vast te leggen.'
     ],
-    excerptCta: 'Bekijk het inkijkexemplaar',
-    excerptNote: 'Een inkijkexemplaar is binnenkort beschikbaar.'
+    note: 'Je hoeft niet alles in te vullen. Gebruik alleen wat rond de eerste zwakke overgang helpt.',
+    link: { label: 'Bekijk de werkbladen', to: '/werkbladen' }
   },
-  method: {
-    eyebrow: 'De methode',
-    title: 'Eerst zien. Dan duiden. Dan kiezen.',
+  circle: {
+    eyebrow: 'De Cirkel',
+    title: 'Zo kijkt de Cirkel.',
     intro:
-      'Geen ingewikkeld model om eerst te begrijpen. Wel een nuchtere manier van kijken naar één opgave die vastloopt.',
-    closing: 'Wat zien we? Wat betekent dat? Welke keuze vraagt dit?',
-    link: { label: 'Zo werkt de methode', to: '/de-methode' }
+      'Zes onderdelen en één as. Geen route die je afloopt, wel een manier om te zien waar het werk stopt.',
+    closing:
+      'Ieder onderdeel heeft twee opdrachten: het eigen werk goed doen én iets opleveren waarmee de volgende verder kan.',
+    link: { label: 'Bekijk de Cirkel', to: '/de-cirkel' }
+  },
+  worksheets: {
+    eyebrow: 'Werkbladen',
+    title: 'Leg de Cirkel naast jouw opgave',
+    body: 'Download de werkbladen uit het boek en gebruik alleen wat helpt. Begin met één echte opgave. Maak het gedoe feitelijk. Zoek de eerste zwakke overgang en leg één gerichte verbetering vast.',
+    link: { label: 'Bekijk de werkbladen', to: '/werkbladen' }
   },
   team: {
-    eyebrow: 'Iets anders nodig?',
-    title: 'Wil je meer dan één boek, een gesprek of iets met je team?',
-    body: 'Misschien wil je het boek met een team lezen. Misschien zoek je een spreker, een nuchtere werksessie of wil je gewoon iets vragen. Stuur een mail. Dan kijken we samen wat past. Geen standaardpakket als dat niet nodig is.',
-    primary: { label: 'Mail Iepe', href: 'mailto:info@cirkelvanimpact.nl' },
-    secondary: { label: 'Stel je vraag', to: '/contact' }
+    eyebrow: 'Voor teams',
+    title: 'Met een team aan de slag?',
+    body: 'Wil je meerdere boeken bestellen of de Cirkel gebruiken bij een echte opgave? Dan kijken we eerst wat nodig is. Soms zijn boeken genoeg. Soms helpt een sessie bij de flap. Geen standaardprogramma als dat niets toevoegt.',
+    primary: {
+      label: 'Vraag teamboeken aan',
+      href: 'mailto:info@cirkelvanimpact.nl?subject=Teamboeken%20De%20Cirkel%20van%20Impact'
+    },
+    secondary: {
+      label: 'Bespreek een sessie',
+      href: 'mailto:info@cirkelvanimpact.nl?subject=Sessie%20De%20Cirkel%20van%20Impact'
+    }
+  },
+  experience: {
+    eyebrow: 'Ervaringen',
+    title: 'Laat me weten wat er gebeurt',
+    body: 'Wat ben je anders gaan zien? Waar vond je de eerste zwakke overgang? Welke vraag hielp het gesprek verder? Wat veranderde er werkelijk en waar schoot de Cirkel juist tekort?',
+    primary: { label: 'Deel je ervaring', to: '/ervaringen' },
+    secondary: { label: 'Stel een kritische vraag', to: '/contact' }
   },
   about: {
     eyebrow: 'Over Iepe',
-    title:
-      'Ik ben Iepe. Trainer, projectmanager en iemand die graag beweging krijgt in vastgelopen werk.',
+    title: 'Ik heb liefde voor de mensen die het werk moeten doen.',
     paragraphs: [
-      'Na bijna veertig jaar werken in projecten, teams en organisaties bleef één les hangen: goede mensen lopen vaak onnodig hard als richting, rollen, informatie en besluiten niet goed zijn verbonden.',
-      'Daarom schreef ik De Cirkel van Impact. Niet vanaf de zijlijn, maar uit de praktijk.'
+      'In bijna veertig jaar werkte ik aan projecten, programma’s, strategieën en veranderopgaven. Bij klanten, in projectteams, tijdens trainingen en workshops, in organisaties en verenigingen.',
+      'Steeds zag ik betrokken mensen iets opvangen wat in het werk onvoldoende was verbonden: een onduidelijke keuze, ontbrekende capaciteit, informatie zonder betekenis of verantwoordelijkheid zonder mandaat.'
     ],
     accent:
-      'Goede sturing maakt mensen niet kleiner. Zij geeft ruimte om te groeien en goed werk te doen.',
+      'Van wirwar naar beeld. Van beeld naar gesprek. Van gesprek naar scherpte. Van scherpte naar beweging.',
     link: { label: 'Lees waarom ik dit boek schreef', to: '/over-iepe' }
   },
   final: {
-    eyebrow: 'Tot slot',
-    title: 'Minder rennen. Beter verbinden. Klaar om te beginnen?',
+    eyebrow: 'Bestellen',
+    title: 'Leg het boek naast een echte opgave',
+    body: 'Volg waar het werk vastloopt, zoek de eerste zwakke overgang en kies één verbetering die klein genoeg is om te doen en stevig genoeg om verschil te maken.',
     primary: { label: 'Bestel het boek', to: '/bestellen' },
-    secondary: { label: 'Stel een vraag', to: '/contact' }
+    secondary: { label: 'Bestel meerdere boeken', to: '/bestellen#aantal' }
   }
 }

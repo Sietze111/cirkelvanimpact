@@ -1,17 +1,17 @@
-import { method } from 'content/method'
+﻿import { circle } from 'content/circle'
 
 export default function ImpactLoopDiagram() {
   return (
     <svg
       viewBox="0 0 460 460"
       role="img"
-      aria-label="De impactloop: één echte opgave, stap voor stap"
+      aria-label="De impactloop: Ã©Ã©n echte opgave, stap voor stap"
       className="h-auto w-full"
     >
       <title>De impactloop</title>
       <desc>
-        Een loop rond één echte opgave met de vragen wat zien we, wat betekent
-        dat en welke keuze vraagt dit.
+        Een loop rond Ã©Ã©n echte opgave met de vragen wat zien we, wat
+        betekent dat en welke keuze vraagt dit.
       </desc>
 
       <circle cx="230" cy="230" r="184" fill="#F8F2E8" />
@@ -65,7 +65,7 @@ export default function ImpactLoopDiagram() {
           stroke="#DCC9AE"
         />
         <text x="230" y="60" textAnchor="middle" fill="#1C2421">
-          {method.loop.labels[0]}
+          {circle.loop.labels[0]}
         </text>
 
         <rect
@@ -78,7 +78,7 @@ export default function ImpactLoopDiagram() {
           stroke="#DCC9AE"
         />
         <text x="352" y="338" textAnchor="middle" fill="#1C2421">
-          {method.loop.labels[1]}
+          {circle.loop.labels[1]}
         </text>
 
         <rect
@@ -91,7 +91,7 @@ export default function ImpactLoopDiagram() {
           stroke="#DCC9AE"
         />
         <text x="108" y="338" textAnchor="middle" fill="#1C2421">
-          {method.loop.labels[2]}
+          {circle.loop.labels[2]}
         </text>
       </g>
 

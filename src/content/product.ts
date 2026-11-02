@@ -10,24 +10,29 @@ export type TocPart = {
   body: string
 }
 
+/** Single source for the page count, also used in the Book structured data. */
+const pages = 153
+
 export const product = {
   title: 'De Cirkel van Impact',
   subtitle:
     'Waarom harder rennen zelden helpt, en beter verbinden en sturen meestal wel.',
   author: 'Iepe Soet',
+  pages,
   shortPromise:
-    'Een praktisch managementboek voor iedereen die onnodig hard moet rennen.',
+    'Een praktisch boek voor mensen die richting, verbinding en beweging moeten organiseren.',
   description: [
-    'Goede mensen. Mooie ambities. En toch loopt het niet. Herken je dat? Dan is er meestal niet te weinig inzet, maar te weinig verbinding.',
-    'Dit boek helpt je zien waar de verbinding wegvalt, welke keuze blijft hangen en welke gerichte interventie de boel weer in beweging krijgt. Zonder er nóg een systeem bij te halen.'
+    'Goede mensen. Mooie ambities. En toch loopt het niet. Meestal is er niet te weinig inzet, maar te weinig samenhang tussen de onderdelen van het werk.',
+    'De Cirkel van Impact helpt je één echte opgave te volgen en de eerste zwakke overgang te vinden. Daar kies je één gerichte verbetering: klein genoeg om te doen, stevig genoeg om verschil te maken.'
   ],
   bullets: [
-    'Een scherpe diagnose met de zandloper.',
-    'De zes stappen van de Cirkel van Impact, met beslissen als as.',
-    'Per stap een nuchtere vraag en een bruikbaar bewijsstuk.',
-    'De impactloop als werkinstructie voor één echte opgave.',
-    'Zeven herkenbare patronen van gedoe.',
-    'Werkblokken, reflectievragen en praktische voorbeelden.'
+    'De zandloper om te zien waar ambitie en uitvoering elkaar kwijtraken.',
+    'De Cirkel van Impact met zes samenhangende onderdelen en beslissen als as.',
+    'Zeven praktijkverhalen die laten zien waar het echte werk schuurt.',
+    'Per onderdeel een bruikbaar bewijsstuk voor de overdracht.',
+    'De impactloop om één echte opgave te volgen.',
+    'Zeven patroonwoorden om terugkerend gedoe sneller bespreekbaar te maken.',
+    'Werkbladen om de eerste zwakke overgang en één gerichte verbetering vast te leggen.'
   ],
   toc: [
     {
@@ -39,20 +44,24 @@ export const product = {
       body: 'Wat zie je echt, en wat zegt dat over de opgave?'
     },
     {
-      title: 'De cirkel',
-      body: 'Zes stappen en één as: beslissen.'
+      title: 'De Cirkel van Impact',
+      body: 'Zes samenhangende onderdelen en beslissen als as.'
     },
     {
       title: 'De impactloop',
-      body: 'Eén echte opgave, stap voor stap door de cirkel.'
+      body: 'Eén echte opgave, van begin tot volgende ronde.'
     },
     {
-      title: 'Zeven patronen van gedoe',
-      body: 'Herkennen, benoemen en gericht ingrijpen.'
+      title: 'Zeven praktijkverhalen',
+      body: 'Waar het echte werk schuurt, en welke vraag het gesprek kantelt.'
     },
     {
-      title: 'Werkblokken en vragen',
-      body: 'Van inzicht naar een keuze die blijft liggen.'
+      title: 'Zeven patroonwoorden',
+      body: 'Terugkerend gedoe sneller herkennen en bespreekbaar maken.'
+    },
+    {
+      title: 'Werkbladen en bewijsstukken',
+      body: 'Van inzicht naar één gerichte verbetering.'
     }
   ] as TocPart[],
   specs: [
@@ -64,7 +73,7 @@ export const product = {
     },
     { label: 'Auteur', value: 'Iepe Soet' },
     { label: 'Taal', value: 'Nederlands' },
-    { label: 'Omvang', value: 'Circa 153 pagina’s' },
+    { label: 'Omvang', value: `Circa ${pages} pagina’s` },
     {
       label: 'Prijs',
       value: `${formatPrice(
@@ -102,6 +111,11 @@ export const product = {
       question: 'Kan ik een factuur krijgen?',
       answer:
         'Zakelijk bestellen met factuur is mogelijk. Gebruik de contactroute voor meerdere boeken of een zakelijke bestelling. We spreken de gegevens en levering vooraf af.'
+    },
+    {
+      question: 'Zijn de werkbladen los te downloaden?',
+      answer:
+        'De werkbladen komen op de website zodra ze klaar zijn. Op de werkbladenpagina zie je welke beschikbaar zijn. Je hoeft niet alles in te vullen: gebruik alleen wat rond jouw eerste zwakke overgang helpt.'
     }
   ]
 }

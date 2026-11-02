@@ -38,7 +38,7 @@ export default function TeamCta() {
               {home.team.primary.label}
             </Button>
             <Button
-              to={home.team.secondary.to}
+              href={home.team.secondary.href}
               variant="outlineLight"
               size="lg"
               onClick={() =>

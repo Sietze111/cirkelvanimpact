@@ -94,8 +94,8 @@ export default function BookPage() {
                 <div className="rounded-2xl border border-ink-900/10 bg-cream-50 p-5">
                   <h3 className="text-lg font-semibold">Na het lezen</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-500">
-                    Je kunt bij een vastlopende opgave aanwijzen waar de
-                    verbinding ontbreekt en bepalen welke gerichte interventie
+                    Je kunt bij een vastlopende opgave aanwijzen waar de eerste
+                    zwakke overgang zit en bepalen welke gerichte verbetering
                     nodig is om beweging te krijgen.
                   </p>
                 </div>
