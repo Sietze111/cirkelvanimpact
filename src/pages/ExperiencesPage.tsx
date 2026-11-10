@@ -66,8 +66,8 @@ export default function ExperiencesPage() {
                   verder waar de site ophoudt.
                 </p>
                 <div className="mt-4 flex flex-col gap-2">
-                  <Button to="/de-cirkel" size="sm" variant="secondary">
-                    Bekijk de Cirkel
+                  <Button to="/de-aanpak" size="sm" variant="secondary">
+                    Bekijk de aanpak
                   </Button>
                   <Button to="/het-boek" size="sm">
                     Bekijk het boek

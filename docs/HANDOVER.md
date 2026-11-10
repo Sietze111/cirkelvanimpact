@@ -12,10 +12,12 @@ Dit document blijft de technische naslag.
 
 ### Wat er staat
 
-- Pagina's: home, het boek, de Cirkel, werkbladen, ervaringen, over Iepe,
-  voor teams, contact, bestellen, bedankt, juridisch en 404.
-- `/de-methode` verwijst zowel in de client als via Netlify permanent door naar
-  `/de-cirkel`.
+- Pagina's: home, het boek, de aanpak, ervaringen, over Iepe, contact,
+  bestellen, bedankt, juridisch en 404.
+- `/de-methode` en `/de-cirkel` verwijzen zowel in de client als via Netlify
+  permanent door naar `/de-aanpak`. `/werkbladen` en `/voor-teams` verwijzen
+  naar de ankers op `/de-aanpak`; `/reviews` verwijst naar
+  `/het-boek#reacties`.
 - Bestelpagina met hoeveelheid, adres, zakelijke gegevens, voorwaarden en
   iDEAL via Mollie.
 - Bedanktpagina met demo- en live-status, inclusief het opvragen van de
@@ -24,8 +26,8 @@ Dit document blijft de technische naslag.
   Cloudflare Turnstile.
 - Ervaringenformulier met gerichte velden, toestemming voor anoniem of met naam
   publiceren, honeypot, tijdscontrole en optionele Turnstile.
-- Werkbladenpagina met negen werkbladen. Zolang een PDF ontbreekt, toont de
-  kaart "Nog niet beschikbaar" in plaats van een actieve download.
+- Werkbladen staan onderaan `/de-aanpak` (§7). Zolang een PDF ontbreekt, toont
+  de kaart "Nog niet beschikbaar" in plaats van een actieve download.
 - Juridische pagina's: privacy, voorwaarden, levering en retour, cookies.
 - 404-pagina, sitemap, robots.txt, canonical URLs, Open Graph en JSON-LD.
 - Plausible Analytics, cookieloos en alleen actief als een domein is ingesteld.
@@ -41,7 +43,7 @@ Dit document blijft de technische naslag.
 | --- | --- |
 | Echte boekomslag, portret en sfeerbeelden | Placeholders in `public/images/`; de zilveren omslag is nog niet aangeleverd |
 | Social preview-afbeelding | JPEG van 1200 × 630 staat klaar; vervang bij de definitieve omslag |
-| Reviews | Lijst is leeg; er zijn geen echte quotes met toestemming. Reviews staat daarom niet in het menu en de sitemap |
+| Reviews | Lijst is leeg; er zijn geen echte quotes met toestemming. Reacties staan op Het boek en de homepage toont ze pas bij drie goedgekeurde citaten |
 | Werkbladen | Negen werkbladen staan in de configuratie; de PDF's ontbreken nog en zijn niet als actieve knop zichtbaar |
 | Inkijkexemplaar | Nog niet beschikbaar; UI toont een eerlijke melding |
 | KvK, btw-id en vestigingsadres | Nog niet ingevuld; wettelijk verplicht vóór livegang |
@@ -58,9 +60,9 @@ Dit document blijft de technische naslag.
 2. **Prijs en verzending.** Nu € 30,00 inclusief 9% btw en verzending binnen
    Nederland. Verzending buiten Nederland is op aanvraag.
 3. **Reviews.** Er worden pas reviews getoond na expliciete toestemming. Vanaf
-   drie inhoudelijk sterke quotes verschijnen Reviews in het menu en de
-   sitemap. Daarvoor verwijst `/reviews` naar `/ervaringen` en blijft de pagina
-   uit het menu.
+   drie inhoudelijk sterke quotes verschijnt het blok op de homepage. Reacties
+   staan altijd op Het boek; zonder quotes toont die pagina een eerlijke lege
+   staat. `/reviews` verwijst naar `/het-boek#reacties`.
 4. **Inkijkexemplaar.** De knop is uitgeschakeld tot er een PDF is.
 5. **Werkbladen.** Voeg per werkblad een PDF toe in `public/downloads/` en zet
    het pad in `src/content/worksheets.ts`. Verzin geen bestanden.
@@ -195,7 +197,9 @@ foutmelding en worden er geen orderbevestigingen verstuurd.
 - [ ] Ontbrekende werkbladen zijn niet als actieve download klikbaar.
 - [ ] Bestaande werkbladdownloads hebben een leesbare bestandsnaam en werken op
       mobiel.
-- [ ] `/de-methode` verwijst op productie met een 301 door naar `/de-cirkel`.
+- [ ] `/de-methode` en `/de-cirkel` verwijzen op productie met een 301 door
+      naar `/de-aanpak`; `/werkbladen`, `/voor-teams` en `/reviews` naar hun
+      ankers.
 - [ ] Foutieve invoer geeft duidelijke fouten bij de juiste velden.
 - [ ] 404 werkt voor onbekende URLs.
 - [ ] Sitemap en robots.txt zijn bereikbaar.
@@ -223,8 +227,8 @@ foutmelding en worden er geen orderbevestigingen verstuurd.
   bij in `src/shared/commerce.ts`.
 - **Geen CMS.** Iepe kan teksten niet zelf aanpassen.
 - **Geen reviews.** Bewust, tot er minstens drie echte quotes met toestemming
-  zijn. Tot dan staat Reviews niet in het menu of de sitemap en verwijst
-  `/reviews` naar `/ervaringen`.
+  zijn. Tot dan staat er geen reviewblok op de homepage, toont Het boek een
+  eerlijke lege staat en verwijst `/reviews` naar `/het-boek#reacties`.
 - **Werkbladen nog niet beschikbaar.** De configuratie staat klaar; de PDF's
   moeten nog worden aangeleverd in `public/downloads/`.
 - **Afbeeldingen zijn placeholders.**

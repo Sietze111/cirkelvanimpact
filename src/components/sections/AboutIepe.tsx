@@ -38,12 +38,6 @@ export default function AboutIepe() {
               ))}
             </div>
 
-            <blockquote className="mt-7 border-l-2 border-coral-500 pl-5">
-              <p className="font-display text-2xl leading-snug text-ink-900">
-                {home.about.accent}
-              </p>
-            </blockquote>
-
             <div className="mt-7">
               <Button to={home.about.link.to} variant="secondary">
                 {home.about.link.label}

@@ -187,7 +187,7 @@ export default function ContactForm({ initialSubject }: ContactFormProps) {
           ref={errorSummaryRef}
           tabIndex={-1}
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+          className="rounded-xl border border-red-200 bg-red-50 p-4 text-base text-red-800"
         >
           Controleer de gemarkeerde velden. Je bericht is nog niet verstuurd.
         </div>
@@ -196,7 +196,7 @@ export default function ContactForm({ initialSubject }: ContactFormProps) {
       {status === 'error' && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+          className="rounded-xl border border-red-200 bg-red-50 p-4 text-base text-red-800"
         >
           <p className="font-semibold">{contact.errorTitle}</p>
           <p className="mt-1">
@@ -317,7 +317,7 @@ export default function ContactForm({ initialSubject }: ContactFormProps) {
       <div className="space-y-2">
         <label
           htmlFor="contact-privacy"
-          className="flex items-start gap-3 text-sm text-ink-700"
+          className="flex items-start gap-3 text-base text-ink-700"
         >
           <input
             id="contact-privacy"
@@ -347,7 +347,7 @@ export default function ContactForm({ initialSubject }: ContactFormProps) {
           <p
             id="contact-privacy-error"
             role="alert"
-            className="text-sm text-red-700"
+            className="text-base text-red-700"
           >
             {errors.privacy}
           </p>
@@ -376,7 +376,7 @@ export default function ContactForm({ initialSubject }: ContactFormProps) {
         <Button type="submit" size="lg" disabled={status === 'sending'}>
           {status === 'sending' ? 'Bezig met versturen…' : 'Verstuur bericht'}
         </Button>
-        <p className="text-sm text-ink-500">{contact.responseTime}</p>
+        <p className="text-base text-ink-500">{contact.responseTime}</p>
       </div>
     </form>
   )

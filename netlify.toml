@@ -18,13 +18,61 @@
 
 [[redirects]]
   from = "/de-methode"
-  to = "/de-cirkel"
+  to = "/de-aanpak"
   status = 301
   force = true
 
 [[redirects]]
   from = "/de-methode/"
-  to = "/de-cirkel"
+  to = "/de-aanpak"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de-cirkel"
+  to = "/de-aanpak"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de-cirkel/"
+  to = "/de-aanpak"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/werkbladen"
+  to = "/de-aanpak#werkbladen"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/werkbladen/"
+  to = "/de-aanpak#werkbladen"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/voor-teams"
+  to = "/de-aanpak#met-een-team"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/voor-teams/"
+  to = "/de-aanpak#met-een-team"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reviews"
+  to = "/het-boek#reacties"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reviews/"
+  to = "/het-boek#reacties"
   status = 301
   force = true
 

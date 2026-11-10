@@ -21,13 +21,11 @@ const required = [
   'src/content/navigation.ts',
   'src/content/home.ts',
   'src/content/product.ts',
-  'src/content/circle.ts',
-  'src/content/practice.ts',
+  'src/content/approach.ts',
   'src/content/worksheets.ts',
   'src/content/experiences.ts',
   'src/content/reviews.ts',
   'src/content/about.ts',
-  'src/content/teams.ts',
   'src/content/contact.ts',
   'src/content/seo.ts',
   'src/content/legal/privacy.ts',
@@ -49,12 +47,9 @@ for (const path of required) {
 const routes = new Set([
   '/',
   '/het-boek',
-  '/de-cirkel',
-  '/werkbladen',
+  '/de-aanpak',
   '/ervaringen',
-  '/reviews',
   '/over-iepe',
-  '/voor-teams',
   '/contact',
   '/bestellen',
   '/bestellen/bedankt',
@@ -113,6 +108,7 @@ const forbidden = [
   'de methode',
   'reflecteren als zesde stap',
   'zesde stap: reflecteren',
+  'lees meer',
   'lorem ipsum',
   'TODO',
   'FIXME'
@@ -128,23 +124,80 @@ for (const file of contentFiles) {
   }
 }
 
-const circleContent = read('src/content/circle.ts')
+const approachContent = read('src/content/approach.ts')
 for (const question of [
   'Wat zien we?',
   'Wat betekent dat?',
   'Welke keuze vraagt dit?'
 ]) {
-  if (!circleContent.includes(question)) {
+  if (!approachContent.includes(question)) {
     failures.push(
-      `De vaste vraag "${question}" ontbreekt in src/content/circle.ts.`
+      `De vaste vraag "${question}" ontbreekt in src/content/approach.ts.`
+    )
+  }
+}
+
+for (const part of [
+  'Positioneren',
+  'Vertalen',
+  'Organiseren',
+  'Realiseren',
+  'Monitoren',
+  'Ontwikkelen'
+]) {
+  if (!approachContent.includes(`name: '${part}'`)) {
+    failures.push(
+      `Het onderdeel "${part}" ontbreekt in src/content/approach.ts.`
     )
   }
 }
 
 const wisseltoets = 'Kan de volgende verantwoord verder, of moet die nog raden?'
-for (const file of ['src/content/circle.ts', 'src/content/home.ts']) {
+for (const file of ['src/content/approach.ts', 'src/content/home.ts']) {
   if (!read(file).includes(wisseltoets)) {
     failures.push(`De vaste wisseltoets ontbreekt in ${file}.`)
+  }
+}
+
+const contactContent = read('src/content/contact.ts')
+for (const subject of [
+  'Vraag over het boek',
+  'Meerdere boeken',
+  'Lezing of presentatie',
+  'Werksessie',
+  'Anders'
+]) {
+  if (!contactContent.includes(`'${subject}'`)) {
+    failures.push(
+      `Het contactonderwerp "${subject}" ontbreekt in src/content/contact.ts.`
+    )
+  }
+}
+
+const navigationContent = read('src/content/navigation.ts')
+for (const item of [
+  "label: 'Home'",
+  "label: 'Het boek'",
+  "label: 'De aanpak'",
+  "label: 'Over Iepe'",
+  "label: 'Contact'"
+]) {
+  if (!navigationContent.includes(item)) {
+    failures.push(`De hoofdnavigatie mist ${item}.`)
+  }
+}
+
+for (const retired of [
+  'src/content/circle.ts',
+  'src/content/practice.ts',
+  'src/content/teams.ts',
+  'src/pages/CirclePage.tsx',
+  'src/pages/WorksheetsPage.tsx',
+  'src/pages/TeamsPage.tsx',
+  'src/pages/ReviewsPage.tsx'
+]) {
+  if (exists(retired)) {
+    failures.push(`Verouderd bestand staat er nog: ${retired}`)
   }
 }
 

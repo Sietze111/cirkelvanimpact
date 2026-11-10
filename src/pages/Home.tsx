@@ -2,16 +2,12 @@ import { seo } from 'content/seo'
 import Seo from 'components/seo/Seo'
 import Hero from 'components/sections/Hero'
 import ForWhom from 'components/sections/ForWhom'
-import WhyBook from 'components/sections/WhyBook'
-import DoubleImpact from 'components/sections/DoubleImpact'
+import CoreInsight from 'components/sections/CoreInsight'
 import CircleStrip from 'components/sections/CircleStrip'
-import WhatYouGet from 'components/sections/WhatYouGet'
-import PracticeStories from 'components/sections/PracticeStories'
+import PracticalUse from 'components/sections/PracticalUse'
+import ReviewsTeaser from 'components/sections/ReviewsTeaser'
 import AboutIepe from 'components/sections/AboutIepe'
-import WorksheetsTeaser from 'components/sections/WorksheetsTeaser'
-import TeamCta from 'components/sections/TeamCta'
 import FinalCta from 'components/sections/FinalCta'
-import ExperienceTeaser from 'components/sections/ExperienceTeaser'
 
 export default function Home() {
   return (
@@ -19,16 +15,12 @@ export default function Home() {
       <Seo {...seo.home} />
       <Hero />
       <ForWhom />
-      <WhyBook />
-      <DoubleImpact />
+      <CoreInsight />
       <CircleStrip />
-      <WhatYouGet />
-      <PracticeStories />
+      <PracticalUse />
+      <ReviewsTeaser />
       <AboutIepe />
-      <WorksheetsTeaser />
-      <TeamCta />
       <FinalCta />
-      <ExperienceTeaser />
     </>
   )
 }

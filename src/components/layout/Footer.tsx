@@ -21,28 +21,28 @@ export default function Footer() {
 
   return (
     <footer className="bg-petrol-900 text-cream-50">
-      <Container className="py-14 sm:py-16">
+      <Container className="py-12 sm:py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr]">
           <div>
             <Link
               to="/"
-              className="inline-block font-display text-2xl leading-tight tracking-tight"
+              className="inline-flex min-h-11 items-center font-display text-2xl leading-tight tracking-tight"
             >
               De Cirkel <span className="text-coral-300">van Impact</span>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream-100/70">
+            <p className="mt-4 max-w-sm text-base leading-relaxed text-cream-100/70">
               {site.category}
             </p>
-            <div className="mt-6 space-y-2 text-sm">
+            <div className="mt-6 space-y-1 text-base">
               <a
                 href={`mailto:${site.email}`}
-                className="block text-cream-50 underline decoration-cream-50/30 underline-offset-4 transition hover:decoration-cream-50"
+                className="flex min-h-11 items-center break-all text-cream-50 underline decoration-cream-50/30 underline-offset-4 transition hover:decoration-cream-50"
               >
                 {site.email}
               </a>
               <a
                 href={`https://${site.domain}`}
-                className="block text-cream-100/65 transition hover:text-cream-50"
+                className="flex min-h-11 items-center text-cream-100/65 transition hover:text-cream-50"
               >
                 {site.domain}
               </a>
@@ -50,7 +50,7 @@ export default function Footer() {
                 href={site.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 pt-1 text-cream-100/65 transition hover:text-cream-50"
+                className="inline-flex min-h-11 items-center gap-2 text-cream-100/65 transition hover:text-cream-50"
               >
                 <LinkedInIcon />
                 LinkedIn
@@ -64,12 +64,12 @@ export default function Footer() {
               <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-cream-100/70">
                 {group.title}
               </h2>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-0.5">
                 {group.items.map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="text-sm text-cream-100/75 transition hover:text-cream-50"
+                      className="flex min-h-11 items-center text-base text-cream-100/75 transition hover:text-cream-50"
                     >
                       {item.label}
                     </Link>
@@ -80,15 +80,28 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-5 border-t border-cream-50/15 pt-6 text-xs text-cream-100/70 sm:flex-row sm:items-center sm:justify-between">
+        {(site.kvk || site.btwId) && (
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-cream-50/15 pt-5 text-xs text-cream-100/70">
+            <span className="font-semibold uppercase tracking-[0.14em]">
+              Bedrijfsgegevens
+            </span>
+            {site.kvk && <span>KvK {site.kvk}</span>}
+            {site.btwId && <span>btw-id {site.btwId}</span>}
+          </div>
+        )}
+
+        <div className="mt-8 flex flex-col gap-4 border-t border-cream-50/15 pt-5 text-base text-cream-100/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} De Cirkel van Impact · {site.author}
           </p>
           <nav aria-label="Juridisch">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <ul className="flex flex-wrap gap-x-5 gap-y-0">
               {legalNav.map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="transition hover:text-cream-50">
+                  <Link
+                    to={item.to}
+                    className="flex min-h-11 items-center transition hover:text-cream-50"
+                  >
                     {item.label}
                   </Link>
                 </li>
@@ -96,13 +109,6 @@ export default function Footer() {
             </ul>
           </nav>
         </div>
-
-        {(site.kvk || site.btwId) && (
-          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs text-cream-100/70">
-            {site.kvk && <span>KvK {site.kvk}</span>}
-            {site.btwId && <span>btw-id {site.btwId}</span>}
-          </div>
-        )}
       </Container>
     </footer>
   )

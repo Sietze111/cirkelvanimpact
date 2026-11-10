@@ -3,6 +3,7 @@ import { about } from 'content/about'
 import { commerce, deliveryMessage, formatPrice } from 'shared/commerce'
 import { track } from 'lib/analytics'
 import { asset } from 'lib/asset'
+import { Link } from 'react-router-dom'
 import Book3D from 'components/media/Book3D'
 import Button from 'components/ui/Button'
 import CircleMotif from 'components/ui/CircleMotif'
@@ -25,14 +26,7 @@ export default function Hero() {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <p className="mt-5 max-w-lg text-sm font-medium leading-relaxed text-ink-500">
-            {home.hero.productLine}
-          </p>
-          <p className="mt-4 font-display text-xl leading-snug text-ink-900 sm:text-2xl">
-            {home.hero.subline}
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button
               to={home.hero.primaryCta.to}
               size="lg"
@@ -40,16 +34,15 @@ export default function Hero() {
             >
               {home.hero.primaryCta.label}
             </Button>
-            <Button
+            <Link
               to={home.hero.secondaryCta.to}
-              variant="secondary"
-              size="lg"
+              className="inline-flex min-h-11 items-center text-base font-medium text-coral-700 underline decoration-coral-300 underline-offset-4 transition hover:decoration-coral-700"
             >
               {home.hero.secondaryCta.label}
-            </Button>
+            </Link>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-500">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-base text-ink-500">
             <span className="inline-flex items-center gap-2">
               <span
                 className="size-2 rounded-full bg-sage-600"
@@ -87,7 +80,7 @@ export default function Hero() {
             <p className="font-display text-2xl leading-none text-coral-700">
               {formatPrice(commerce.priceCents)}
             </p>
-            <p className="mt-1 text-[0.65rem] uppercase tracking-wider text-ink-500">
+            <p className="mt-1 text-xs uppercase tracking-wider text-ink-500">
               incl. btw en verzending
             </p>
           </div>

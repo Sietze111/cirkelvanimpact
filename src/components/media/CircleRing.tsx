@@ -1,4 +1,4 @@
-﻿import { circle } from 'content/circle'
+﻿import { approach } from 'content/approach'
 
 const cx = 280
 const cy = 280
@@ -58,7 +58,7 @@ export default function CircleRing() {
         opacity="0.45"
       />
 
-      {circle.ring.steps.map((step, index) => {
+      {approach.ring.steps.map((step, index) => {
         const node = polar(nodeRadius, index)
         const label = polar(labelRadius, index)
         const anchor =

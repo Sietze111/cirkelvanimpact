@@ -4,7 +4,7 @@ import { classNames } from 'utils'
 export const inputClass =
   'w-full rounded-xl border border-ink-900/15 bg-white px-4 py-3 text-base text-ink-900 shadow-sm transition placeholder:text-ink-400 focus:border-coral-700 focus:outline-none focus:ring-2 focus:ring-coral-700/20 disabled:bg-cream-100 disabled:text-ink-400'
 
-export const labelClass = 'block text-sm font-medium text-ink-900'
+export const labelClass = 'block text-base font-medium text-ink-900'
 
 type FieldProps = {
   label: string
@@ -36,7 +36,7 @@ export default function Field({
         )}
       </label>
       {hint && (
-        <p id={`${htmlFor}-hint`} className="text-xs text-ink-500">
+        <p id={`${htmlFor}-hint`} className="text-sm text-ink-500">
           {hint}
         </p>
       )}
@@ -45,7 +45,7 @@ export default function Field({
         <p
           id={`${htmlFor}-error`}
           role="alert"
-          className="text-sm text-red-700"
+          className="text-base text-red-700"
         >
           {error}
         </p>

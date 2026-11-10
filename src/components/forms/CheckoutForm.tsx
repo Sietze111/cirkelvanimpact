@@ -130,7 +130,7 @@ export default function CheckoutForm({
         {!orderable && (
           <div
             role="alert"
-            className="rounded-2xl border border-coral-300 bg-coral-50 p-5 text-sm text-ink-800"
+            className="rounded-2xl border border-coral-300 bg-coral-50 p-5 text-base text-ink-800"
           >
             <p className="font-semibold">Bestellen is nu niet mogelijk.</p>
             <p className="mt-1">
@@ -152,7 +152,7 @@ export default function CheckoutForm({
             id="checkout-errors"
             tabIndex={-1}
             role="alert"
-            className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+            className="rounded-2xl border border-red-200 bg-red-50 p-4 text-base text-red-800"
           >
             Controleer de gemarkeerde velden. Je bestelling is nog niet betaald.
           </div>
@@ -161,7 +161,7 @@ export default function CheckoutForm({
         {submitError && (
           <div
             role="alert"
-            className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+            className="rounded-2xl border border-red-200 bg-red-50 p-4 text-base text-red-800"
           >
             <p className="font-semibold">
               De betaling kon niet worden gestart.
@@ -183,7 +183,7 @@ export default function CheckoutForm({
         )}
 
         {isDemoCheckout() && (
-          <div className="rounded-2xl border border-sand-300 bg-cream-100 p-4 text-sm text-ink-700">
+          <div className="rounded-2xl border border-sand-300 bg-cream-100 p-4 text-base text-ink-700">
             <p className="font-semibold">Demo-modus</p>
             <p className="mt-1">
               Je kunt het formulier testen. Er wordt geen echte betaling
@@ -338,7 +338,7 @@ export default function CheckoutForm({
               />
             </Field>
           </div>
-          <div className="rounded-xl border border-ink-900/10 bg-cream-50 px-4 py-3 text-sm text-ink-500">
+          <div className="rounded-xl border border-ink-900/10 bg-cream-50 px-4 py-3 text-base text-ink-500">
             Land: Nederland. Verzending buiten Nederland is op aanvraag.
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
@@ -403,7 +403,7 @@ export default function CheckoutForm({
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="font-semibold text-ink-900">iDEAL</p>
-                <p className="mt-1 text-sm text-ink-500">
+                <p className="mt-1 text-base text-ink-500">
                   Veilig betalen via Mollie. Je wordt doorgestuurd naar je bank.
                 </p>
               </div>
@@ -416,7 +416,7 @@ export default function CheckoutForm({
           <div className="space-y-2">
             <label
               htmlFor="checkout-terms"
-              className="flex items-start gap-3 text-sm text-ink-700"
+              className="flex items-start gap-3 text-base text-ink-700"
             >
               <input
                 id="checkout-terms"
@@ -452,7 +452,7 @@ export default function CheckoutForm({
               <p
                 id="checkout-terms-error"
                 role="alert"
-                className="text-sm text-red-700"
+                className="text-base text-red-700"
               >
                 {errors.terms}
               </p>
@@ -485,7 +485,7 @@ export default function CheckoutForm({
               ? 'Bezig met doorsturen…'
               : `Betaal ${formatPrice(total)} met iDEAL`}
           </Button>
-          <p className="text-center text-xs leading-relaxed text-ink-500">
+          <p className="text-center text-base leading-relaxed text-ink-500">
             Je betaling wordt verwerkt door Mollie. Na betaling ontvang je een
             bevestiging per e-mail. Verzending binnen Nederland is inbegrepen.
           </p>
@@ -510,8 +510,8 @@ export default function CheckoutForm({
               <p className="font-display text-xl leading-tight text-ink-900">
                 {product.title}
               </p>
-              <p className="mt-1 text-sm text-ink-500">{product.author}</p>
-              <p className="mt-2 text-sm text-ink-500">
+              <p className="mt-1 text-base text-ink-500">{product.author}</p>
+              <p className="mt-2 text-base text-ink-500">
                 {formatPrice(commerce.priceCents)} per boek
               </p>
             </div>
@@ -520,7 +520,7 @@ export default function CheckoutForm({
           <div className="mt-6">
             <label
               htmlFor="checkout-quantity"
-              className="text-sm font-medium text-ink-900"
+              className="text-base font-medium text-ink-900"
             >
               Aantal
             </label>
@@ -543,10 +543,10 @@ export default function CheckoutForm({
                 </option>
               ))}
             </select>
-            <p className="mt-2 text-xs text-ink-500">
+            <p className="mt-2 text-base text-ink-500">
               Meer dan {commerce.maxQuantity} nodig?{' '}
               <Link
-                to="/voor-teams"
+                to="/contact?subject=Meerdere%20boeken"
                 className="font-medium text-coral-700 underline underline-offset-2"
               >
                 Neem contact op
@@ -555,7 +555,7 @@ export default function CheckoutForm({
             </p>
           </div>
 
-          <dl className="mt-6 space-y-2 border-t border-ink-900/10 pt-4 text-sm">
+          <dl className="mt-6 space-y-2 border-t border-ink-900/10 pt-4 text-base">
             <div className="flex justify-between gap-4">
               <dt className="text-ink-500">Prijs</dt>
               <dd className="font-medium text-ink-900">{formatPrice(total)}</dd>
@@ -572,13 +572,13 @@ export default function CheckoutForm({
             </div>
           </dl>
 
-          <p className="mt-2 text-xs leading-relaxed text-ink-500">
+          <p className="mt-2 text-base leading-relaxed text-ink-500">
             Inclusief 9% btw ({formatPrice(vat.vatCents)}) en verzending binnen
             Nederland. {deliveryMessage()}
           </p>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-ink-900/10 bg-white p-5 text-sm text-ink-500">
+        <div className="mt-4 rounded-2xl border border-ink-900/10 bg-white p-5 text-base text-ink-500">
           <p className="font-medium text-ink-900">
             Zakelijk bestellen of factuur?
           </p>

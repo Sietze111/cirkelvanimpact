@@ -159,8 +159,8 @@ export default function ExperienceForm() {
         <h2 className="mt-5 text-2xl">{experiences.successTitle}</h2>
         <p className="mt-2 max-w-lg text-ink-700">{experiences.successBody}</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <Button to="/de-cirkel" variant="secondary">
-            Bekijk de Cirkel
+          <Button to="/de-aanpak" variant="secondary">
+            Bekijk de aanpak
           </Button>
           <Button onClick={reset} variant="ghost">
             {experiences.form.reset}

@@ -1,34 +1,24 @@
-import { reviewsArePublic } from './reviews'
-
 export type NavItem = {
   label: string
   to: string
 }
 
-const reviewsItem: NavItem = { label: 'Reviews', to: '/reviews' }
-
 export const mainNav: NavItem[] = [
+  { label: 'Home', to: '/' },
   { label: 'Het boek', to: '/het-boek' },
-  { label: 'De Cirkel', to: '/de-cirkel' },
-  { label: 'Werkbladen', to: '/werkbladen' },
-  ...(reviewsArePublic ? [reviewsItem] : []),
+  { label: 'De aanpak', to: '/de-aanpak' },
   { label: 'Over Iepe', to: '/over-iepe' },
   { label: 'Contact', to: '/contact' }
-]
-
-export const secondaryNav: NavItem[] = [
-  { label: 'Voor teams', to: '/voor-teams' }
 ]
 
 export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: 'De site',
     items: [
+      { label: 'Home', to: '/' },
       { label: 'Het boek', to: '/het-boek' },
-      { label: 'De Cirkel', to: '/de-cirkel' },
-      { label: 'Werkbladen', to: '/werkbladen' },
+      { label: 'De aanpak', to: '/de-aanpak' },
       { label: 'Over Iepe', to: '/over-iepe' },
-      ...(reviewsArePublic ? [reviewsItem] : []),
       { label: 'Contact', to: '/contact' },
       { label: 'Bestellen', to: '/bestellen' }
     ]

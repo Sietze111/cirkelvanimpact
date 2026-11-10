@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { mainNav, secondaryNav } from 'content/navigation'
+import { mainNav } from 'content/navigation'
 import { site } from 'content/site'
 import { track } from 'lib/analytics'
 import { classNames } from 'utils'
@@ -12,7 +12,7 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
     <Link
       to="/"
       onClick={onClick}
-      className="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral-700 focus-visible:ring-offset-2"
+      className="flex min-h-11 items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral-700 focus-visible:ring-offset-2"
       aria-label="De Cirkel van Impact — naar de homepage"
     >
       <svg
@@ -165,9 +165,10 @@ export default function Header() {
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.to === '/'}
                 className={({ isActive }) =>
                   classNames(
-                    'rounded-lg px-3 py-2 text-sm font-medium transition',
+                    'inline-flex min-h-11 items-center rounded-lg px-3 py-2.5 text-base font-medium transition',
                     isActive
                       ? 'bg-cream-100 text-ink-900'
                       : 'text-ink-700 hover:bg-cream-100 hover:text-ink-900'
@@ -182,7 +183,7 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <a
               href={`mailto:${site.email}`}
-              className="hidden size-10 items-center justify-center rounded-full text-ink-700 transition hover:bg-cream-100 hover:text-ink-900 sm:flex lg:hidden xl:flex"
+              className="hidden size-11 items-center justify-center rounded-full text-ink-700 transition hover:bg-cream-100 hover:text-ink-900 sm:flex lg:hidden xl:flex"
               aria-label={`Mail naar ${site.email}`}
             >
               <MailIcon />
@@ -241,6 +242,7 @@ export default function Header() {
                   <li key={item.to}>
                     <NavLink
                       to={item.to}
+                      end={item.to === '/'}
                       onClick={() => setOpen(false)}
                       className={({ isActive }) =>
                         classNames(
@@ -261,16 +263,6 @@ export default function Header() {
               </ul>
 
               <div className="mt-8 border-t border-ink-900/10 pt-6">
-                {secondaryNav.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-xl p-3 text-base font-medium text-ink-700 hover:bg-cream-100"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
                 <a
                   href={`mailto:${site.email}`}
                   className="block rounded-xl p-3 text-base font-medium text-coral-700 hover:bg-cream-100"

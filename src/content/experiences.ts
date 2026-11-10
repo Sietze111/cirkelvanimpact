@@ -28,7 +28,7 @@ export const experiences = {
     consent:
       'Ik ga ermee akkoord dat mijn ervaring wordt gebruikt om te antwoorden. Publicatie gebeurt alleen volgens mijn keuze hierboven.',
     privacyNote:
-      'Je ervaring komt per e-mail binnen. Ik gebruik haar om te antwoorden en alleen met jouw toestemming om iets te publiceren. Lees meer in de privacyverklaring.',
+      'Je ervaring komt per e-mail binnen. Ik gebruik haar om te antwoorden en alleen met jouw toestemming om iets te publiceren. Lees de privacyverklaring.',
     submit: 'Deel je ervaring',
     sending: 'Bezig met versturen…',
     reset: 'Nog een ervaring delen'

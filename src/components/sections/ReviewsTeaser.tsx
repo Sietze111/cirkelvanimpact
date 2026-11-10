@@ -1,5 +1,5 @@
+import { Link } from 'react-router-dom'
 import { homeReviews, reviewsContent } from 'content/reviews'
-import Button from 'components/ui/Button'
 import Container from 'components/ui/Container'
 import Section from 'components/ui/Section'
 import SectionHeading from 'components/ui/SectionHeading'
@@ -9,7 +9,7 @@ export default function ReviewsTeaser() {
   if (items.length === 0) return null
 
   return (
-    <Section tone="cream" ariaLabel="Reviews">
+    <Section tone="white" ariaLabel="Reacties van lezers">
       <Container>
         <SectionHeading
           eyebrow={reviewsContent.eyebrow}
@@ -46,9 +46,12 @@ export default function ReviewsTeaser() {
         </div>
 
         <div className="mt-8 text-center">
-          <Button to={reviewsContent.homeLink.to} variant="secondary">
+          <Link
+            to={reviewsContent.homeLink.to}
+            className="inline-flex min-h-11 items-center text-base font-medium text-coral-700 underline decoration-coral-300 underline-offset-4 transition hover:decoration-coral-700"
+          >
             {reviewsContent.homeLink.label}
-          </Button>
+          </Link>
         </div>
       </Container>
     </Section>

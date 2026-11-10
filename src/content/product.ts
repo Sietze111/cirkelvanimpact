@@ -22,8 +22,15 @@ export const product = {
   shortPromise:
     'Een praktisch boek voor mensen die richting, verbinding en beweging moeten organiseren.',
   description: [
-    'Goede mensen. Mooie ambities. En toch loopt het niet. Meestal is er niet te weinig inzet, maar te weinig samenhang tussen de onderdelen van het werk.',
+    'Geen nieuwe managementwaarheid. Wel een praktische manier om te zien waar een opgave vastloopt en welke keuze beweging brengt.',
     'De Cirkel van Impact helpt je één echte opgave te volgen en de eerste zwakke overgang te vinden. Daar kies je één gerichte verbetering: klein genoeg om te doen, stevig genoeg om verschil te maken.'
+  ],
+  audience: [
+    'Managers die merken dat het werk wel loopt, maar de opgave niet dichterbij komt.',
+    'Project- en programmamanagers die veel overleggen en weinig besluiten zien.',
+    'Adviseurs en beleidsmakers die plannen maken voor werk dat mensen daarna moeten doen.',
+    'Teamleiders, coaches en trainers die met één echte opgave aan de slag willen.',
+    'Iedereen die goede bedoelingen ziet vastlopen in gedoe.'
   ],
   bullets: [
     'De zandloper om te zien waar ambitie en uitvoering elkaar kwijtraken.',
@@ -33,6 +40,12 @@ export const product = {
     'De impactloop om één echte opgave te volgen.',
     'Zeven patroonwoorden om terugkerend gedoe sneller bespreekbaar te maken.',
     'Werkbladen om de eerste zwakke overgang en één gerichte verbetering vast te leggen.'
+  ],
+  outcomes: [
+    'Je ziet waar een opgave stopt, en waarom.',
+    'Je herkent de eerste zwakke overgang in plaats van overal tegelijk te trekken.',
+    'Je kiest één gerichte verbetering die klein genoeg is om te doen.',
+    'Je hebt taal om met je team over het werk te praten zonder in gedoe te blijven hangen.'
   ],
   toc: [
     {
@@ -88,8 +101,16 @@ export const product = {
   excerpt: {
     enabled: false,
     path: '/downloads/inkijkexemplaar.pdf',
-    label: 'Bekijk het inkijkexemplaar',
-    sizeLabel: 'PDF'
+    label: 'Blader door het boek',
+    sizeLabel: 'PDF',
+    note: 'De inkijkpagina’s zijn nog niet beschikbaar. Zodra ze zijn aangeleverd, kun je hier een selectie uit het boek bekijken.'
+  },
+  order: {
+    eyebrow: 'Bestel het boek',
+    title: 'Leg het naast je eigen opgave.',
+    body: 'Eén boek, één echte opgave. Met de zandloper, de Cirkel, de impactloop en de werkbladen om de eerste zwakke overgang vast te leggen.',
+    primary: { label: 'Bestel het boek', to: '/bestellen' },
+    secondary: { label: 'Bekijk de aanpak', to: '/de-aanpak' }
   },
   faq: [
     {
@@ -115,7 +136,7 @@ export const product = {
     {
       question: 'Zijn de werkbladen los te downloaden?',
       answer:
-        'De werkbladen komen op de website zodra ze klaar zijn. Op de werkbladenpagina zie je welke beschikbaar zijn. Je hoeft niet alles in te vullen: gebruik alleen wat rond jouw eerste zwakke overgang helpt.'
+        'De werkbladen staan bij De aanpak. Zodra een bestand beschikbaar is, kun je het daar downloaden. Je hoeft niet alles in te vullen: gebruik alleen wat rond jouw eerste zwakke overgang helpt.'
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { circle } from 'content/circle'
+import { approach } from 'content/approach'
 import { home } from 'content/home'
 import { classNames } from 'utils'
 import CircleRing from 'components/media/CircleRing'
@@ -9,20 +9,20 @@ import SectionHeading from 'components/ui/SectionHeading'
 
 export default function CircleStrip() {
   const rows = [
-    ...circle.ring.steps.map((step) => ({
+    ...approach.ring.steps.map((step) => ({
       name: step.name,
       question: step.question,
       axis: false
     })),
     {
-      name: circle.ring.axis.name,
-      question: circle.ring.axis.question,
+      name: approach.ring.axis.name,
+      question: approach.ring.axis.question,
       axis: true
     }
   ]
 
   return (
-    <Section tone="white" ariaLabel="De Cirkel in één strook">
+    <Section tone="white" ariaLabel="De Cirkel in één oogopslag">
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="mx-auto w-full max-w-md">
@@ -31,7 +31,7 @@ export default function CircleStrip() {
 
           <div>
             <SectionHeading
-              eyebrow={home.circle.eyebrow}
+              eyebrow="De Cirkel in één oogopslag"
               title={home.circle.title}
               intro={home.circle.intro}
             />
@@ -47,18 +47,18 @@ export default function CircleStrip() {
                 >
                   <p
                     className={classNames(
-                      'text-sm font-semibold',
+                      'text-base font-semibold',
                       row.axis ? 'text-coral-800' : 'text-ink-900'
                     )}
                   >
                     {row.name}
                     {row.axis && (
-                      <span className="ml-2 text-xs font-normal text-ink-500">
+                      <span className="ml-2 text-sm font-normal text-ink-500">
                         de as
                       </span>
                     )}
                   </p>
-                  <p className="text-sm leading-relaxed text-ink-500">
+                  <p className="text-base leading-relaxed text-ink-500">
                     {row.question}
                   </p>
                 </li>

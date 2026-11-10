@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom'
 import { home } from 'content/home'
-import { commerce, formatPrice } from 'shared/commerce'
+import { commerce, deliveryMessage, formatPrice } from 'shared/commerce'
 import { track } from 'lib/analytics'
 import Button from 'components/ui/Button'
 import CircleMotif from 'components/ui/CircleMotif'
@@ -7,39 +8,54 @@ import Container from 'components/ui/Container'
 import Eyebrow from 'components/ui/Eyebrow'
 import Section from 'components/ui/Section'
 
-export default function FinalCta() {
+type FinalCtaProps = {
+  eyebrow?: string
+  title?: string
+  body?: string
+  primary?: { label: string; to: string }
+  secondary?: { label: string; to: string }
+  tone?: 'cream' | 'white'
+}
+
+export default function FinalCta({
+  eyebrow = home.final.eyebrow,
+  title = home.final.title,
+  body = home.final.body,
+  primary = home.final.primary,
+  secondary = home.final.secondary,
+  tone = 'cream'
+}: FinalCtaProps) {
   return (
-    <Section tone="cream" ariaLabel="Bestellen">
+    <Section tone={tone} ariaLabel="Bestellen">
       <Container className="relative">
         <CircleMotif className="-left-64 -top-72 size-[34rem] opacity-60" />
         <div className="relative mx-auto max-w-2xl text-center">
-          <Eyebrow>{home.final.eyebrow}</Eyebrow>
+          <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className="mt-4 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-            {home.final.title}
+            {title}
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink-500">
-            {home.final.body}
+            {body}
           </p>
           <p className="mt-4 text-base text-ink-500">
             {formatPrice(commerce.priceCents)} inclusief 9% btw en verzending
             binnen Nederland.
           </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <p className="mt-1 text-base text-ink-500">{deliveryMessage()}</p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button
-              to={home.final.primary.to}
+              to={primary.to}
               size="lg"
               onClick={() => track('order_click', { location: 'final_cta' })}
             >
-              {home.final.primary.label}
+              {primary.label}
             </Button>
-            <Button
-              to={home.final.secondary.to}
-              variant="secondary"
-              size="lg"
-              onClick={() => track('contact_click', { location: 'final_cta' })}
+            <Link
+              to={secondary.to}
+              className="inline-flex min-h-11 items-center text-base font-medium text-coral-700 underline decoration-coral-300 underline-offset-4 transition hover:decoration-coral-700"
             >
-              {home.final.secondary.label}
-            </Button>
+              {secondary.label}
+            </Link>
           </div>
         </div>
       </Container>

@@ -1,6 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { seo } from 'content/seo'
-import { reviewsArePublic } from 'content/reviews'
 import { cookies } from 'content/legal/cookies'
 import { delivery } from 'content/legal/delivery'
 import { privacy } from 'content/legal/privacy'
@@ -10,12 +9,9 @@ import JsonLd from 'components/seo/JsonLd'
 import Layout from 'components/layout/Layout'
 import Home from 'pages/Home'
 import BookPage from 'pages/BookPage'
-import CirclePage from 'pages/CirclePage'
-import WorksheetsPage from 'pages/WorksheetsPage'
+import ApproachPage from 'pages/ApproachPage'
 import ExperiencesPage from 'pages/ExperiencesPage'
-import ReviewsPage from 'pages/ReviewsPage'
 import AboutPage from 'pages/AboutPage'
-import TeamsPage from 'pages/TeamsPage'
 import ContactPage from 'pages/ContactPage'
 import CheckoutPage from 'pages/CheckoutPage'
 import ThankYouPage from 'pages/ThankYouPage'
@@ -30,25 +26,29 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="het-boek" element={<BookPage />} />
-          <Route path="de-cirkel" element={<CirclePage />} />
+          <Route path="de-aanpak" element={<ApproachPage />} />
+          <Route
+            path="de-cirkel"
+            element={<Navigate to="/de-aanpak" replace />}
+          />
           <Route
             path="de-methode"
-            element={<Navigate to="/de-cirkel" replace />}
+            element={<Navigate to="/de-aanpak" replace />}
           />
-          <Route path="werkbladen" element={<WorksheetsPage />} />
-          <Route path="ervaringen" element={<ExperiencesPage />} />
+          <Route
+            path="werkbladen"
+            element={<Navigate to="/de-aanpak#werkbladen" replace />}
+          />
+          <Route
+            path="voor-teams"
+            element={<Navigate to="/de-aanpak#met-een-team" replace />}
+          />
           <Route
             path="reviews"
-            element={
-              reviewsArePublic ? (
-                <ReviewsPage />
-              ) : (
-                <Navigate to="/ervaringen" replace />
-              )
-            }
+            element={<Navigate to="/het-boek#reacties" replace />}
           />
+          <Route path="ervaringen" element={<ExperiencesPage />} />
           <Route path="over-iepe" element={<AboutPage />} />
-          <Route path="voor-teams" element={<TeamsPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="bestellen" element={<CheckoutPage />} />
           <Route path="bestellen/bedankt" element={<ThankYouPage />} />

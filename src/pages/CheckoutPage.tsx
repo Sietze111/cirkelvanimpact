@@ -61,16 +61,16 @@ export default function CheckoutPage() {
                 key={item.title}
                 className="rounded-2xl border border-ink-900/10 bg-white p-5"
               >
-                <p className="text-sm font-semibold text-ink-900">
+                <p className="text-base font-semibold text-ink-900">
                   {item.title}
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-ink-500">
+                <p className="mt-1 text-base leading-relaxed text-ink-500">
                   {item.body}
                 </p>
               </div>
             ))}
           </div>
-          <p className="mt-6 text-center text-sm leading-relaxed text-ink-500">
+          <p className="mt-6 text-center text-base leading-relaxed text-ink-500">
             Vragen over je bestelling, een factuur of meer dan{' '}
             {commerce.maxQuantity} exemplaren? Mail dan naar{' '}
             <a
