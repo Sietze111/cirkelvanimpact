@@ -6,6 +6,11 @@
 [build.environment]
   NODE_VERSION = "20"
   PNPM_VERSION = "9"
+  # These are public configuration values, not secrets. Netlify's secret
+  # scanner otherwise fails the build because the domain and the public
+  # contact addresses also appear in the site, sitemap and documentation.
+  # Real secrets (Mollie, Resend, Turnstile, worksheet token) stay scanned.
+  SECRETS_SCAN_OMIT_KEYS = "SITE_URL,CONTACT_TO_EMAIL,CONTACT_FROM_EMAIL"
 
 [functions]
   node_bundler = "esbuild"
