@@ -1,8 +1,13 @@
-export type StockStatus = 'in_stock' | 'backorder' | 'out_of_stock'
+export type StockStatus = 'preorder' | 'in_stock' | 'backorder' | 'out_of_stock'
 
 /**
  * All commercial constants live here and are shared by the frontend and the
  * serverless checkout function. Change these values and redeploy.
+ *
+ * December 2026: the book is sold as a pre-order. The presentation is on
+ * 1 February 2027; shipping is expected to start the day after. Keep the three
+ * dates visible and separate so nobody mistakes a pre-order for a delivered
+ * book.
  */
 export const commerce = {
   priceCents: 3000,
@@ -10,8 +15,11 @@ export const commerce = {
   currency: 'EUR',
   shippingIncluded: true,
   shippingScope: 'Nederland',
-  stockStatus: 'in_stock' as StockStatus,
-  deliveryText: 'Op voorraad — verzending binnen 2 werkdagen.',
+  stockStatus: 'preorder' as StockStatus,
+  preorderOpensAt: '2026-12-20',
+  presentationDate: '2027-02-01',
+  expectedShippingDate: '2027-02-02',
+  deliveryText: 'Pre-order.',
   backorderText:
     'Tijdelijk in nabestelling — we laten je vooraf weten wanneer het boek aankomt.',
   outOfStockText:
@@ -22,6 +30,7 @@ export const commerce = {
 }
 
 export const stockLabels: Record<StockStatus, string> = {
+  preorder: 'Pre-order',
   in_stock: 'Op voorraad',
   backorder: 'Nabestelling',
   out_of_stock: 'Uitverkocht'
@@ -32,6 +41,24 @@ export function formatPrice(cents: number): string {
     style: 'currency',
     currency: commerce.currency
   }).format(cents / 100)
+}
+
+/** Format a date-only value such as `2027-02-01` as `1 februari 2027`. */
+export function formatDate(value: string): string {
+  return new Intl.DateTimeFormat('nl-NL', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  }).format(new Date(`${value}T12:00:00`))
+}
+
+/** The three dates we always keep apart in copy, checkout and e-mail. */
+export function orderDates() {
+  return {
+    presentation: formatDate(commerce.presentationDate),
+    shipping: formatDate(commerce.expectedShippingDate),
+    preorderOpens: formatDate(commerce.preorderOpensAt)
+  }
 }
 
 export function vatBreakdown(grossCents: number, rate = commerce.vatRate) {
@@ -53,6 +80,11 @@ export function isOrderable(): boolean {
 }
 
 export function deliveryMessage(): string {
+  if (commerce.stockStatus === 'preorder') {
+    return `Pre-order — verwachte verzending vanaf ${formatDate(
+      commerce.expectedShippingDate
+    )}.`
+  }
   if (commerce.stockStatus === 'backorder') return commerce.backorderText
   if (commerce.stockStatus === 'out_of_stock') return commerce.outOfStockText
   return commerce.deliveryText

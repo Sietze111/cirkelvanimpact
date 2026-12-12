@@ -1,3 +1,6 @@
+import { orderDates } from '../src/shared/commerce'
+import { hasWorksheetSecret, signWorksheetToken } from './worksheet-token'
+
 type NetlifyEvent = {
   httpMethod: string
   body: string | null
@@ -141,6 +144,28 @@ export async function handler(event: NetlifyEvent): Promise<NetlifyResult> {
     ? `€ ${Number(payment.amount.value).toFixed(2).replace('.', ',')}`
     : ''
   const email = metadata.email
+  const dates = orderDates()
+  const siteUrl = (
+    process.env.SITE_URL || 'https://www.cirkelvanimpact.nl'
+  ).replace(/\/$/, '')
+
+  const worksheetsEnabled =
+    process.env.WORKSHEETS_ENABLED === 'true' && hasWorksheetSecret()
+
+  const worksheetUrl =
+    worksheetsEnabled && email
+      ? `${siteUrl}/werkbladen/aanvragen?token=${encodeURIComponent(
+          signWorksheetToken({
+            email,
+            name: metadata.name || '',
+            reference
+          })
+        )}`
+      : ''
+
+  const worksheetCta = worksheetUrl
+    ? `<p style="margin-top:20px;padding:14px 16px;background:#F8F2E8;border-radius:8px">Wil je de werkbladen bij het boek ontvangen? <a href="${worksheetUrl}">Vraag ze hier aan</a>. Je hoeft je gegevens niet opnieuw in te vullen.</p>`
+    : ''
 
   const from =
     process.env.CONTACT_FROM_EMAIL ||
@@ -154,9 +179,10 @@ export async function handler(event: NetlifyEvent): Promise<NetlifyResult> {
     const customerHtml = `
       <div style="font-family:Inter,Helvetica,Arial,sans-serif;color:#1C2421;line-height:1.65;max-width:560px">
         <p style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#C94524;margin:0 0 8px">De Cirkel van Impact</p>
-        <h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 16px">Bedankt voor je bestelling</h1>
+        <h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 16px">Bedankt voor je pre-order</h1>
         <p>Hallo ${escapeHtml(metadata.name || 'lezer')},</p>
-        <p>Je betaling is ontvangen. We versturen je boek binnen twee werkdagen naar:</p>
+        <p>Je betaling is ontvangen. Je bestelt het boek als pre-order. De boekpresentatie is op ${dates.presentation}; de verwachte verzending start op ${dates.shipping}. Zodra het boek onderweg is, laten we dat weten.</p>
+        <p>We versturen je boek naar:</p>
         <p style="margin:16px 0;padding:14px 16px;background:#F8F2E8;border-radius:8px">
           ${escapeHtml(metadata.name || '')}<br />
           ${escapeHtml(metadata.street || '')} ${escapeHtml(metadata.houseNumber || '')}<br />
@@ -164,9 +190,13 @@ export async function handler(event: NetlifyEvent): Promise<NetlifyResult> {
           Nederland
         </p>
         <p><strong>Ordernummer:</strong> ${escapeHtml(reference)}<br />
+        <strong>Besteldatum:</strong> ${new Date().toLocaleDateString('nl-NL')}<br />
+        <strong>Boekpresentatie:</strong> ${dates.presentation}<br />
+        <strong>Verwachte verzending:</strong> vanaf ${dates.shipping}<br />
         <strong>Aantal:</strong> ${escapeHtml(quantity)} ${quantity === '1' ? 'boek' : 'boeken'}${
           total ? `<br /><strong>Totaal:</strong> ${escapeHtml(total)}` : ''
         }</p>
+        ${worksheetCta}
         <p>Vragen onderweg? Mail gerust naar <a href="mailto:info@cirkelvanimpact.nl">info@cirkelvanimpact.nl</a>.</p>
         <p style="margin-top:24px">Hartelijke groet,<br />Iepe Soet</p>
         <p style="font-size:12px;color:#66706A;margin-top:28px">De Cirkel van Impact · cirkelvanimpact.nl</p>
@@ -177,7 +207,7 @@ export async function handler(event: NetlifyEvent): Promise<NetlifyResult> {
       from,
       to: [email],
       replyTo: owner,
-      subject: `Je bestelling bij De Cirkel van Impact (${reference})`,
+      subject: `Je pre-order bij De Cirkel van Impact (${reference})`,
       html: customerHtml,
       idempotencyKey: `order-${reference}-customer`
     })
@@ -209,7 +239,7 @@ export async function handler(event: NetlifyEvent): Promise<NetlifyResult> {
           )
           .join('')}
       </table>
-      <p style="margin-top:20px;font-size:13px;color:#66706A">Verstuur het boek binnen twee werkdagen.</p>
+      <p style="margin-top:20px;font-size:13px;color:#66706A">Pre-order. Presentatie ${dates.presentation}; verwachte verzending vanaf ${dates.shipping}. Verstuur het boek pas na de presentatie.</p>
     </div>
   `
 

@@ -1,96 +1,51 @@
 export const home = {
   hero: {
     eyebrow: 'De Cirkel van Impact',
-    title: 'Iedereen werkt hard. Toch komt de opgave niet verder.',
-    intro: [
-      'Niet omdat mensen niet willen. Meestal ontbreekt het aan samenhang tussen de onderdelen van het werk.',
-      'Dit boek helpt je één echte opgave te volgen, de eerste zwakke overgang te vinden en daar gericht te verbeteren.'
+    subtitle: 'Van goede bedoeling naar echte beweging',
+    title: 'Goede mensen. Mooie ambities. En toch loopt het niet.',
+    paragraphs: [
+      'Er zijn plannen, projecten, overleggen en dashboards. Iedereen werkt hard. Maar ergens onderweg raakt de samenhang verloren.',
+      'Dan gaan betrokken mensen trekken, zoeken en repareren. Ze houden het werk op gang, terwijl de opgave nauwelijks verder komt.',
+      'De Cirkel van Impact helpt je zien waar het vastloopt en wat nodig is om weer beweging te krijgen.'
     ],
     productLine:
       'Een praktisch boek voor mensen die richting, verbinding en beweging moeten organiseren.',
-    primaryCta: { label: 'Bestel het boek', to: '/bestellen' },
-    secondaryCta: { label: 'Bekijk de aanpak', to: '/de-aanpak' }
+    primaryCta: { label: 'Bestel het boek', to: '/bestellen' }
   },
-  forWhom: {
-    eyebrow: 'Herkenning',
-    title: 'Het ontbreekt meestal niet aan inzet.',
-    rows: [
-      {
-        recognise:
-          'Iedereen werkt hard, maar niemand kan goed uitleggen of het doel dichterbij komt.',
-        helps: 'Houd voortgang, doelbereik en effectbereik uit elkaar.'
-      },
-      {
-        recognise: 'Alles is besproken. Toch weet niemand wat is besloten.',
-        helps:
-          'Maak zichtbaar welke keuze nodig is, wie mag kiezen en wanneer het besluit terugkomt.'
-      },
-      {
-        recognise:
-          'De verantwoordelijkheid is belegd. Capaciteit en mandaat nog niet.',
-        helps:
-          'Goed organiseren geeft mensen niet alleen verantwoordelijkheid, maar ook de ruimte om te leveren.'
-      }
+  recognition: {
+    title: 'Herken je dit?',
+    situations: [
+      'Er wordt veel besproken, maar weinig besloten.',
+      'Mensen krijgen verantwoordelijkheid zonder voldoende ruimte om te handelen.',
+      'Iedereen is druk, maar de gezamenlijke bedoeling raakt uit beeld.'
     ],
-    closing:
-      'Als je dit herkent, is er meestal niets mis met de mensen. Er ontbreekt iets in de overdracht.'
+    closing: 'Dan is dit boek misschien iets voor jou.'
   },
-  insight: {
-    eyebrow: 'Kerninzicht',
-    title: 'Niet harder rennen. Eerst beter kijken.',
-    paragraphs: [
-      'Er zijn ambities, plannen, overleggen en dashboards. Toch komt de opgave niet vanzelf verder.',
-      'Het probleem zit vaak niet in de losse onderdelen, maar in de overdracht ertussen. De volgende ontvangt te weinig richting, betekenis, capaciteit of beslisruimte en moet opnieuw zoeken of raden.'
+  benefits: {
+    title: 'Eerder zien waar het vastloopt',
+    lead: 'Het boek helpt je om:',
+    items: [
+      'samenhang zichtbaar te maken;',
+      'betere gesprekken te voeren;',
+      'verantwoordelijkheid en keuzes op de juiste plek te krijgen;',
+      'gerichter te verbeteren;',
+      'mensen hun vakmanschap te laten gebruiken.'
     ],
-    wisseltoets: {
-      label: 'De wisseltoets',
-      text: 'Kan de volgende verantwoord verder, of moet die nog raden?'
-    },
-    link: { label: 'Bekijk de aanpak', to: '/de-aanpak' }
-  },
-  circle: {
-    eyebrow: 'De Cirkel',
-    title: 'Volg één echte opgave.',
-    intro:
-      'Zes onderdelen rondom één as. Geen route die je afloopt, wel een manier om te zien waar het werk stopt.',
-    closing:
-      'Ieder onderdeel heeft twee opdrachten: het eigen werk goed doen én iets opleveren waarmee de volgende verder kan.',
-    link: { label: 'Bekijk de aanpak', to: '/de-aanpak' }
-  },
-  practical: {
-    eyebrow: 'Praktisch gebruik',
-    title: 'Leg het boek naast een echte opgave.',
-    body: 'Kies één opgave die nu vastloopt. Volg haar door de Cirkel. Zoek de eerste zwakke overgang. Kies één gerichte verbetering die klein genoeg is om te doen en stevig genoeg om verschil te maken.',
-    steps: [
-      {
-        title: 'Kies één echte opgave',
-        body: 'Niet je hele portfolio. Eén opgave waar mensen nu op vastlopen.'
-      },
-      {
-        title: 'Zoek de eerste zwakke overgang',
-        body: 'Waar moet de volgende nog raden wat er bedoeld is?'
-      },
-      {
-        title: 'Kies één gerichte verbetering',
-        body: 'Klein genoeg om te doen. Stevig genoeg om het werk echt te veranderen.'
-      }
-    ],
-    link: { label: 'Bekijk het boek', to: '/het-boek' }
+    cta: { label: 'Bekijk het boek', to: '/het-boek' }
   },
   about: {
     eyebrow: 'Over Iepe',
-    title: 'Ik heb liefde voor de mensen die het werk moeten doen.',
+    title: 'Over Iepe',
     paragraphs: [
-      'In bijna veertig jaar werkte ik aan projecten, programma’s, strategieën en veranderopgaven. Bij klanten, in teams, tijdens trainingen en in organisaties.',
-      'Steeds zag ik dezelfde beweging: goede mensen vangen op wat in het werk onvoldoende is verbonden. Daar komt de Cirkel vandaan.'
+      'Ik ben Iepe Soet. Een Fries. Nuchter, praktisch en niet zo van de managementmist.',
+      'Al bijna veertig jaar werk ik aan projecten, teams en organisaties. Liefst met een flap-over en een paar stiften binnen handbereik.',
+      'Uit al die gesprekken en ervaringen ontstond De Cirkel van Impact.'
     ],
-    link: { label: 'Over Iepe', to: '/over-iepe' }
+    cta: { label: 'Meer over Iepe', to: '/over-iepe' }
   },
-  final: {
+  order: {
     eyebrow: 'Bestel het boek',
-    title: 'De Cirkel van Impact.',
-    body: 'Eén boek om naast een echte opgave te leggen. Met de zandloper, de Cirkel, de impactloop en werkbladen om de eerste zwakke overgang vast te leggen.',
-    primary: { label: 'Bestel het boek', to: '/bestellen' },
-    secondary: { label: 'Bekijk het boek', to: '/het-boek' }
+    title: 'Bestel het boek',
+    body: 'Een praktisch boek voor mensen die richting, verbinding en beweging moeten organiseren.'
   }
 }

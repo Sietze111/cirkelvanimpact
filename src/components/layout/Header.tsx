@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { mainNav } from 'content/navigation'
 import { site } from 'content/site'
+import { commerce, formatPrice, orderDates } from 'shared/commerce'
 import { track } from 'lib/analytics'
 import { classNames } from 'utils'
 import Button from 'components/ui/Button'
@@ -285,7 +286,8 @@ export default function Header() {
                 Bestel het boek
               </Button>
               <p className="mt-3 text-center text-sm text-ink-500">
-                € 30,00 inclusief btw en verzending binnen Nederland
+                Pre-order · {formatPrice(commerce.priceCents)} incl. btw en
+                verzending · presentatie {orderDates().presentation}
               </p>
             </div>
           </div>

@@ -2,8 +2,8 @@
 /**
  * Lightweight content checks that run without a TypeScript toolchain.
  * They catch the mistakes that are easy to make when copy and prices live in
- * code: broken internal links, old prices and terminology that we deliberately
- * avoid.
+ * code: broken internal links, old routes, unconfirmed book data and
+ * terminology that we deliberately avoid.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, relative, sep } from 'node:path'
@@ -21,9 +21,10 @@ const required = [
   'src/content/navigation.ts',
   'src/content/home.ts',
   'src/content/product.ts',
-  'src/content/approach.ts',
-  'src/content/worksheets.ts',
-  'src/content/experiences.ts',
+  'src/content/circle.ts',
+  'src/content/news.json',
+  'src/content/news.ts',
+  'src/content/worksheetRequest.ts',
   'src/content/reviews.ts',
   'src/content/about.ts',
   'src/content/contact.ts',
@@ -32,6 +33,8 @@ const required = [
   'src/content/legal/terms.ts',
   'src/content/legal/delivery.ts',
   'src/content/legal/cookies.ts',
+  'server/worksheet-request.ts',
+  'server/worksheet-token.ts',
   'public/images/book-cover.svg',
   'public/images/portrait-iepe.svg',
   'public/images/paper-detail.svg',
@@ -47,12 +50,13 @@ for (const path of required) {
 const routes = new Set([
   '/',
   '/het-boek',
-  '/de-aanpak',
-  '/ervaringen',
+  '/wat-anderen-zeggen',
+  '/in-het-nieuws',
   '/over-iepe',
   '/contact',
   '/bestellen',
   '/bestellen/bedankt',
+  '/werkbladen/aanvragen',
   '/privacy',
   '/voorwaarden',
   '/levering-en-retour',
@@ -124,47 +128,58 @@ for (const file of contentFiles) {
   }
 }
 
-const approachContent = read('src/content/approach.ts')
-for (const question of [
-  'Wat zien we?',
-  'Wat betekent dat?',
-  'Welke keuze vraagt dit?'
-]) {
-  if (!approachContent.includes(question)) {
-    failures.push(
-      `De vaste vraag "${question}" ontbreekt in src/content/approach.ts.`
-    )
+for (const file of sourceFiles) {
+  if (file.endsWith('.test.ts') || file.endsWith('.test.tsx')) continue
+  const text = read(file).toLowerCase()
+  for (const stale of [
+    'binnen twee werkdagen verzonden',
+    'binnen 2 werkdagen verzonden',
+    'versturen je boek binnen twee werkdagen',
+    'versturen we het boek binnen twee werkdagen',
+    'op voorraad — verzending'
+  ]) {
+    if (text.includes(stale)) {
+      failures.push(
+        `Oude levertijd of voorraadtekst "${stale}" in ${file
+          .split(sep)
+          .join('/')}.`
+      )
+    }
   }
 }
 
-for (const part of [
-  'Positioneren',
-  'Vertalen',
-  'Organiseren',
-  'Realiseren',
-  'Monitoren',
-  'Ontwikkelen'
+const homeContent = read('src/content/home.ts')
+for (const fixed of [
+  'Goede mensen. Mooie ambities. En toch loopt het niet.',
+  'Herken je dit?',
+  'Eerder zien waar het vastloopt',
+  'Dan is dit boek misschien iets voor jou.'
 ]) {
-  if (!approachContent.includes(`name: '${part}'`)) {
-    failures.push(
-      `Het onderdeel "${part}" ontbreekt in src/content/approach.ts.`
-    )
+  if (!homeContent.includes(fixed)) {
+    failures.push(`De vaste homecopy ontbreekt: "${fixed}".`)
   }
 }
 
-const wisseltoets = 'Kan de volgende verantwoord verder, of moet die nog raden?'
-for (const file of ['src/content/approach.ts', 'src/content/home.ts']) {
-  if (!read(file).includes(wisseltoets)) {
-    failures.push(`De vaste wisseltoets ontbreekt in ${file}.`)
+const productContent = read('src/content/product.ts')
+const bookPageContent = read('src/pages/BookPage.tsx')
+const bookCopy = `${productContent}\n${bookPageContent}`
+for (const fixed of [
+  'De wereld heeft geen gebrek aan modellen.',
+  'Een glimp van de Cirkel',
+  'Praktische boekinformatie',
+  'Blader door het boek'
+]) {
+  if (!bookCopy.includes(fixed)) {
+    failures.push(`De vaste boekcopy ontbreekt: "${fixed}".`)
   }
 }
 
 const contactContent = read('src/content/contact.ts')
 for (const subject of [
   'Vraag over het boek',
-  'Meerdere boeken',
+  'Meerdere boeken bestellen',
   'Lezing of presentatie',
-  'Werksessie',
+  'Werksessie met een team',
   'Anders'
 ]) {
   if (!contactContent.includes(`'${subject}'`)) {
@@ -173,12 +188,16 @@ for (const subject of [
     )
   }
 }
+if (!contactContent.includes("title: 'Heb je een vraag over het boek?'")) {
+  failures.push('De contacttitel "Heb je een vraag over het boek?" ontbreekt.')
+}
 
 const navigationContent = read('src/content/navigation.ts')
 for (const item of [
   "label: 'Home'",
   "label: 'Het boek'",
-  "label: 'De aanpak'",
+  "label: 'Wat anderen zeggen'",
+  "label: 'In het nieuws'",
   "label: 'Over Iepe'",
   "label: 'Contact'"
 ]) {
@@ -188,25 +207,34 @@ for (const item of [
 }
 
 for (const retired of [
-  'src/content/circle.ts',
+  'src/content/approach.ts',
+  'src/content/worksheets.ts',
+  'src/content/experiences.ts',
   'src/content/practice.ts',
   'src/content/teams.ts',
+  'src/pages/ApproachPage.tsx',
+  'src/pages/ExperiencesPage.tsx',
   'src/pages/CirclePage.tsx',
   'src/pages/WorksheetsPage.tsx',
   'src/pages/TeamsPage.tsx',
-  'src/pages/ReviewsPage.tsx'
+  'src/components/forms/ExperienceForm.tsx',
+  'src/components/sections/CoreInsight.tsx',
+  'src/components/sections/CircleStrip.tsx',
+  'src/components/sections/PracticalUse.tsx',
+  'src/components/sections/SessionsBlock.tsx',
+  'src/components/sections/FinalCta.tsx',
+  'src/components/media/HourglassDiagram.tsx',
+  'src/components/media/ImpactLoopDiagram.tsx',
+  'src/lib/experience.ts',
+  'server/experience.ts'
 ]) {
   if (exists(retired)) {
     failures.push(`Verouderd bestand staat er nog: ${retired}`)
   }
 }
 
-const worksheetsContent = read('src/content/worksheets.ts')
-for (const match of worksheetsContent.matchAll(/file:\s*'([^']+)'/g)) {
-  const file = match[1].replace(/^\//, '')
-  if (!exists(join('public', file))) {
-    failures.push(`Werkbladbestand ontbreekt: public/${file}`)
-  }
+if (exists('public/downloads')) {
+  failures.push('De openbare map public/downloads staat er nog.')
 }
 
 const commerce = read('src/shared/commerce.ts')
@@ -215,6 +243,14 @@ if (!/priceCents:\s*3000\b/.test(commerce)) {
 }
 if (!/vatRate:\s*9\b/.test(commerce)) {
   failures.push('Btw-tarief in src/shared/commerce.ts is niet 9%.')
+}
+if (!/stockStatus:\s*'preorder'/.test(commerce)) {
+  failures.push('De boekstatus in src/shared/commerce.ts is niet preorder.')
+}
+for (const date of ['2026-12-20', '2027-02-01', '2027-02-02']) {
+  if (!commerce.includes(date)) {
+    failures.push(`De pre-orderdatum ${date} ontbreekt in commerce.ts.`)
+  }
 }
 
 const pricePattern = /€\s?(\d{1,4}[.,]\d{2})/g
@@ -236,6 +272,28 @@ if (/aggregateRating|ratingValue|reviewCount/.test(schema)) {
   failures.push(
     'Verwijder verzonnen ratings uit structured data; er zijn nog geen reviews.'
   )
+}
+if (/numberOfPages|bookFormat/.test(schema)) {
+  failures.push(
+    'Verwijder onbevestigde boekgegevens (pagina-aantal of uitvoering) uit schema.ts.'
+  )
+}
+if (!schema.includes('PreOrder')) {
+  failures.push('De pre-orderstatus ontbreekt in de structured data.')
+}
+
+const worksheetRequest = read('src/content/worksheetRequest.ts')
+if (!worksheetRequest.includes("VITE_WORKSHEETS_ENABLED === 'true'")) {
+  failures.push('De werkbladenroute is niet standaard uitgeschakeld.')
+}
+const worksheetServer = read('server/worksheet-request.ts')
+if (!worksheetServer.includes("WORKSHEETS_ENABLED !== 'true'")) {
+  failures.push('De server controleert de werkbladenflag niet.')
+}
+
+const news = JSON.parse(read('src/content/news.json'))
+if (!Array.isArray(news.items)) {
+  failures.push('src/content/news.json mist een items-array.')
 }
 
 const envExample = read('.env.example')
@@ -266,12 +324,13 @@ for (const name of envNames) {
   }
 }
 
-if (!exists('src/pages/ThankYouPage.tsx')) {
-  failures.push('De bedanktpagina ontbreekt.')
-}
-
-if (!exists('server/checkout.ts') || !exists('server/order-status.ts')) {
-  failures.push('De betaal-endpoints ontbreken.')
+for (const endpoint of [
+  'src/pages/ThankYouPage.tsx',
+  'server/checkout.ts',
+  'server/order-status.ts',
+  'server/mollie-webhook.ts'
+]) {
+  if (!exists(endpoint)) failures.push(`Verplicht bestand ontbreekt: ${endpoint}`)
 }
 
 const scanned = relative(root, join(root, 'src'))

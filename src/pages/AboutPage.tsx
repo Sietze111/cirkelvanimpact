@@ -1,11 +1,9 @@
-import { Link } from 'react-router-dom'
 import { about } from 'content/about'
 import { seo } from 'content/seo'
 import { personSchema } from 'lib/schema'
 import { asset } from 'lib/asset'
 import Seo from 'components/seo/Seo'
 import JsonLd from 'components/seo/JsonLd'
-import SessionsBlock from 'components/sections/SessionsBlock'
 import Button from 'components/ui/Button'
 import Container from 'components/ui/Container'
 import Figure from 'components/ui/Figure'
@@ -19,19 +17,13 @@ export default function AboutPage() {
       <Seo {...seo.about} />
       <JsonLd data={personSchema()} />
 
-      <PageHero eyebrow={about.eyebrow} title={about.title} intro={about.intro}>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button to={about.cta.primary.to}>{about.cta.primary.label}</Button>
-          <Link
-            to={about.cta.secondary.to}
-            className="inline-flex min-h-11 items-center text-base font-medium text-coral-700 underline decoration-coral-300 underline-offset-4 transition hover:decoration-coral-700"
-          >
-            {about.cta.secondary.label}
-          </Link>
-        </div>
-      </PageHero>
+      <PageHero
+        eyebrow={about.eyebrow}
+        title={about.title}
+        intro={about.intro}
+      />
 
-      <Section tone="white" ariaLabel="Bijna veertig jaar praktijk">
+      <Section tone="white" ariaLabel="Ik ben Iepe Soet">
         <Container>
           <div className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div className="relative mx-auto w-full max-w-sm">
@@ -49,8 +41,8 @@ export default function AboutPage() {
 
             <div>
               <SectionHeading
-                eyebrow={about.practice.eyebrow}
-                title={about.practice.title}
+                eyebrow="Ik ben Iepe Soet"
+                title="Bijna veertig jaar praktijk."
               />
               <div className="mt-6 max-w-2xl space-y-5 text-lg leading-relaxed text-ink-700">
                 {about.practice.paragraphs.map((paragraph) => (
@@ -62,80 +54,46 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <Section tone="cream" ariaLabel="Hoe de Cirkel ontstond">
+      <Section tone="cream" ariaLabel="Van flap naar boek">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <SectionHeading
-              eyebrow={about.origin.eyebrow}
-              title={about.origin.title}
+              eyebrow="Van flap naar boek"
+              title="Van flap naar boek."
             />
-            <div>
-              <div className="space-y-5 text-lg leading-relaxed text-ink-700">
-                {about.origin.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-              <blockquote className="mt-8 border-l-2 border-coral-500 pl-5">
-                <p className="font-display text-2xl leading-snug text-ink-900 sm:text-3xl">
-                  {about.origin.accent}
-                </p>
-              </blockquote>
+            <div className="space-y-5 text-lg leading-relaxed text-ink-700">
+              {about.origin.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </div>
         </Container>
       </Section>
 
-      <Section tone="white" ariaLabel="Waar ik in geloof">
+      <Section tone="white" ariaLabel="Lezingen en werksessies">
         <Container>
-          <SectionHeading
-            eyebrow={about.beliefs.eyebrow}
-            title={about.beliefs.title}
-            align="center"
-          />
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {about.beliefs.items.map((item, index) => (
-              <article
-                key={item.title}
-                className="rounded-3xl border border-ink-900/10 bg-cream-50 p-6 sm:p-7"
-              >
-                <p className="font-display text-3xl text-coral-700">
-                  0{index + 1}
-                </p>
-                <h3 className="mt-3 text-xl font-semibold text-ink-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-base leading-relaxed text-ink-600">
-                  {item.body}
-                </p>
-              </article>
-            ))}
+          <div className="rounded-3xl border border-ink-900/10 bg-cream-50 p-7 sm:p-10">
+            <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
+              <div>
+                <SectionHeading
+                  eyebrow={about.sessions.eyebrow}
+                  title={about.sessions.title}
+                />
+                <div className="mt-5 max-w-xl space-y-4 text-lg leading-relaxed text-ink-700">
+                  {about.sessions.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+              <div className="lg:justify-self-end">
+                <Button to={about.sessions.cta.to} size="lg">
+                  {about.sessions.cta.label}
+                </Button>
+              </div>
+            </div>
           </div>
         </Container>
       </Section>
-
-      <Section tone="cream" ariaLabel="Waarom ik dit boek schreef">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-coral-700">
-              {about.whyBook.eyebrow}
-            </h2>
-            <blockquote className="mt-4">
-              <p className="font-display text-3xl leading-[1.15] text-ink-900 sm:text-4xl lg:text-5xl">
-                “{about.whyBook.quote}”
-              </p>
-            </blockquote>
-          </div>
-        </Container>
-      </Section>
-
-      <SessionsBlock
-        eyebrow={about.sessions.eyebrow}
-        title={about.sessions.title}
-        body={about.sessions.body}
-        primary={about.sessions.primary}
-        secondary={about.sessions.secondary}
-        tone="white"
-      />
     </>
   )
 }

@@ -1,7 +1,7 @@
+import { Link } from 'react-router-dom'
 import { about } from 'content/about'
 import { home } from 'content/home'
 import { asset } from 'lib/asset'
-import Button from 'components/ui/Button'
 import Container from 'components/ui/Container'
 import Eyebrow from 'components/ui/Eyebrow'
 import Section from 'components/ui/Section'
@@ -29,20 +29,21 @@ export default function AboutIepe() {
 
           <div>
             <Eyebrow>{home.about.eyebrow}</Eyebrow>
-            <h2 className="mt-3 max-w-2xl text-3xl leading-[1.08] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-3 text-3xl leading-[1.08] sm:text-4xl">
               {home.about.title}
             </h2>
-            <div className="mt-6 max-w-2xl space-y-5 text-lg leading-relaxed text-ink-700">
+            <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-ink-700">
               {home.about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-
-            <div className="mt-7">
-              <Button to={home.about.link.to} variant="secondary">
-                {home.about.link.label}
-              </Button>
-            </div>
+            <Link
+              to={home.about.cta.to}
+              className="mt-7 inline-flex min-h-11 items-center gap-2 text-base font-medium text-coral-700 underline decoration-coral-300 underline-offset-4 transition hover:decoration-coral-700"
+            >
+              {home.about.cta.label}
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </Container>

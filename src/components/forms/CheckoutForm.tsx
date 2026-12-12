@@ -6,6 +6,7 @@ import {
   deliveryMessage,
   formatPrice,
   isOrderable,
+  orderDates,
   totalCents,
   vatBreakdown
 } from 'shared/commerce'
@@ -71,6 +72,7 @@ export default function CheckoutForm({
 
   const total = useMemo(() => totalCents(values.quantity), [values.quantity])
   const vat = useMemo(() => vatBreakdown(total), [total])
+  const dates = orderDates()
   const orderable = isOrderable()
 
   const update = <K extends keyof CheckoutFormValues>(
@@ -486,8 +488,11 @@ export default function CheckoutForm({
               : `Betaal ${formatPrice(total)} met iDEAL`}
           </Button>
           <p className="text-center text-base leading-relaxed text-ink-500">
-            Je betaling wordt verwerkt door Mollie. Na betaling ontvang je een
-            bevestiging per e-mail. Verzending binnen Nederland is inbegrepen.
+            Je bestelt nu als pre-order. De boekpresentatie is op{' '}
+            {dates.presentation}; de verwachte verzending start op{' '}
+            {dates.shipping}. Je betaling wordt verwerkt door Mollie en na
+            betaling ontvang je een bevestiging per e-mail. Verzending binnen
+            Nederland is inbegrepen.
           </p>
         </fieldset>
       </form>
@@ -546,7 +551,7 @@ export default function CheckoutForm({
             <p className="mt-2 text-base text-ink-500">
               Meer dan {commerce.maxQuantity} nodig?{' '}
               <Link
-                to="/contact?subject=Meerdere%20boeken"
+                to="/contact?subject=Meerdere%20boeken%20bestellen"
                 className="font-medium text-coral-700 underline underline-offset-2"
               >
                 Neem contact op
@@ -574,8 +579,25 @@ export default function CheckoutForm({
 
           <p className="mt-2 text-base leading-relaxed text-ink-500">
             Inclusief 9% btw ({formatPrice(vat.vatCents)}) en verzending binnen
-            Nederland. {deliveryMessage()}
+            Nederland.
           </p>
+
+          <dl className="mt-5 space-y-2 border-t border-ink-900/10 pt-4 text-base">
+            <div className="flex justify-between gap-4">
+              <dt className="text-ink-500">Besteldatum</dt>
+              <dd className="font-medium text-ink-900">Vandaag</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-ink-500">Boekpresentatie</dt>
+              <dd className="font-medium text-ink-900">{dates.presentation}</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-ink-500">Verwachte verzending</dt>
+              <dd className="font-medium text-ink-900">
+                Vanaf {dates.shipping}
+              </dd>
+            </div>
+          </dl>
         </div>
 
         <div className="mt-4 rounded-2xl border border-ink-900/10 bg-white p-5 text-base text-ink-500">

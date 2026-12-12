@@ -9,12 +9,13 @@ import JsonLd from 'components/seo/JsonLd'
 import Layout from 'components/layout/Layout'
 import Home from 'pages/Home'
 import BookPage from 'pages/BookPage'
-import ApproachPage from 'pages/ApproachPage'
-import ExperiencesPage from 'pages/ExperiencesPage'
+import ReviewsPage from 'pages/ReviewsPage'
+import NewsPage from 'pages/NewsPage'
 import AboutPage from 'pages/AboutPage'
 import ContactPage from 'pages/ContactPage'
 import CheckoutPage from 'pages/CheckoutPage'
 import ThankYouPage from 'pages/ThankYouPage'
+import WorksheetRequestPage from 'pages/WorksheetRequestPage'
 import LegalPage from 'pages/LegalPage'
 import NotFoundPage from 'pages/NotFoundPage'
 
@@ -26,32 +27,60 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="het-boek" element={<BookPage />} />
-          <Route path="de-aanpak" element={<ApproachPage />} />
-          <Route
-            path="de-cirkel"
-            element={<Navigate to="/de-aanpak" replace />}
-          />
-          <Route
-            path="de-methode"
-            element={<Navigate to="/de-aanpak" replace />}
-          />
-          <Route
-            path="werkbladen"
-            element={<Navigate to="/de-aanpak#werkbladen" replace />}
-          />
-          <Route
-            path="voor-teams"
-            element={<Navigate to="/de-aanpak#met-een-team" replace />}
-          />
-          <Route
-            path="reviews"
-            element={<Navigate to="/het-boek#reacties" replace />}
-          />
-          <Route path="ervaringen" element={<ExperiencesPage />} />
+          <Route path="wat-anderen-zeggen" element={<ReviewsPage />} />
+          <Route path="in-het-nieuws" element={<NewsPage />} />
           <Route path="over-iepe" element={<AboutPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="bestellen" element={<CheckoutPage />} />
           <Route path="bestellen/bedankt" element={<ThankYouPage />} />
+          <Route
+            path="werkbladen/aanvragen"
+            element={<WorksheetRequestPage />}
+          />
+
+          {/* Oude routes blijven werken met een passende bestemming. */}
+          <Route
+            path="de-aanpak"
+            element={<Navigate to="/het-boek#de-cirkel" replace />}
+          />
+          <Route
+            path="de-cirkel"
+            element={<Navigate to="/het-boek#de-cirkel" replace />}
+          />
+          <Route
+            path="de-methode"
+            element={<Navigate to="/het-boek#de-cirkel" replace />}
+          />
+          <Route
+            path="werkbladen"
+            element={<Navigate to="/het-boek" replace />}
+          />
+          <Route
+            path="impactscan"
+            element={<Navigate to="/het-boek" replace />}
+          />
+          <Route
+            path="de-impactscan"
+            element={<Navigate to="/het-boek" replace />}
+          />
+          <Route
+            path="voor-teams"
+            element={
+              <Navigate
+                to="/contact?subject=Werksessie%20met%20een%20team"
+                replace
+              />
+            }
+          />
+          <Route
+            path="reviews"
+            element={<Navigate to="/wat-anderen-zeggen" replace />}
+          />
+          <Route
+            path="ervaringen"
+            element={<Navigate to="/wat-anderen-zeggen" replace />}
+          />
+
           <Route
             path="privacy"
             element={<LegalPage content={privacy} meta={seo.privacy} />}

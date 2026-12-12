@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
-import { commerce, deliveryMessage, formatPrice } from 'shared/commerce'
+import { commerce, formatPrice, orderDates } from 'shared/commerce'
 import { seo } from 'content/seo'
 import { productSchema } from 'lib/schema'
 import Seo from 'components/seo/Seo'
@@ -17,8 +17,8 @@ function parseQuantity(raw: string | null): number {
 
 const reassurance = [
   {
-    title: 'Binnen 2 werkdagen verzonden',
-    body: 'Verzending binnen Nederland is inbegrepen in de prijs.'
+    title: `Verwachte verzending vanaf ${orderDates().shipping}`,
+    body: 'Dit is een pre-order. De boekpresentatie is op 1 februari 2027; daarna start de verzending. Verzending binnen Nederland is inbegrepen in de prijs.'
   },
   {
     title: 'Veilig betalen met iDEAL',
@@ -44,7 +44,9 @@ export default function CheckoutPage() {
         title="Bestel het boek"
         intro={`Eén boek kost ${formatPrice(
           commerce.priceCents
-        )} inclusief 9% btw en verzending binnen Nederland. ${deliveryMessage()}`}
+        )} inclusief 9% btw en verzending binnen Nederland. Je bestelt nu als pre-order. De presentatie is op ${
+          orderDates().presentation
+        }; de verwachte verzending start op ${orderDates().shipping}.`}
       />
 
       <Section tone="white" size="sm">

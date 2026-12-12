@@ -5,11 +5,13 @@ import { site } from 'content/site'
 const absolute = (path: string) => `${site.url}${path}`
 
 const availability =
-  commerce.stockStatus === 'in_stock'
-    ? 'https://schema.org/InStock'
-    : commerce.stockStatus === 'backorder'
-      ? 'https://schema.org/BackOrder'
-      : 'https://schema.org/OutOfStock'
+  commerce.stockStatus === 'preorder'
+    ? 'https://schema.org/PreOrder'
+    : commerce.stockStatus === 'in_stock'
+      ? 'https://schema.org/InStock'
+      : commerce.stockStatus === 'backorder'
+        ? 'https://schema.org/BackOrder'
+        : 'https://schema.org/OutOfStock'
 
 export const organizationSchema = {
   '@context': 'https://schema.org',
@@ -48,8 +50,6 @@ export function bookSchema() {
       name: product.author
     },
     inLanguage: 'nl',
-    numberOfPages: product.pages,
-    bookFormat: 'https://schema.org/Paperback',
     image: absolute(product.cover),
     description: product.description.join(' '),
     url: absolute('/het-boek'),
@@ -99,21 +99,6 @@ export function productSchema() {
         shippingDestination: {
           '@type': 'DefinedRegion',
           addressCountry: 'NL'
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 1,
-            maxValue: 2,
-            unitCode: 'DAY'
-          },
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 2,
-            maxValue: 3,
-            unitCode: 'DAY'
-          }
         }
       },
       hasMerchantReturnPolicy: {

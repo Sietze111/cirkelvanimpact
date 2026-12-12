@@ -5,7 +5,7 @@ export const terms: LegalContent = {
   title: 'Algemene voorwaarden',
   intro:
     'Deze voorwaarden gelden voor bestellingen via cirkelvanimpact.nl. Lees ze rustig door voordat je bestelt.',
-  updated: '25 oktober 2026',
+  updated: '12 december 2026',
   sections: [
     {
       title: 'Wie ben ik?',
@@ -29,9 +29,17 @@ export const terms: LegalContent = {
       ]
     },
     {
+      title: 'Pre-order',
+      paragraphs: [
+        'Het boek wordt aangeboden als pre-order. De boekpresentatie is op 1 februari 2027; de verwachte verzending start op 2 februari 2027.',
+        'Met je bestelling en betaling leg je de koop vast. De besteldatum, de presentatiedatum en de verwachte verzenddatum zijn aparte momenten en worden in de bevestiging afzonderlijk genoemd.',
+        'Als de verwachte verzenddatum verschuift, laten we je dat vooraf weten. Je kunt de bestelling in dat geval kosteloos annuleren.'
+      ]
+    },
+    {
       title: 'Levering',
       paragraphs: [
-        'We versturen binnen Nederland. Verzending is inbegrepen in de prijs. De actuele leverinformatie staat op de bestelpagina.',
+        'We versturen binnen Nederland. Verzending is inbegrepen in de prijs. De actuele pre-orderinformatie staat op de bestelpagina.',
         'We proberen binnen de aangegeven termijn te leveren. Lukt dat niet, dan laten we het je zo snel mogelijk weten en spreken we een nieuwe termijn af.',
         'Het risico van het boek gaat over op jou bij ontvangst.'
       ]

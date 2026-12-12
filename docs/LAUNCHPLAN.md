@@ -1,13 +1,34 @@
 # Livegang-plan — De Cirkel van Impact
 
-**Versie:** 25 oktober 2026
-**Doel:** van de huidige preview naar een eigen domein waar het boek echt
-besteld en betaald kan worden, met betrouwbare orderafhandeling.
+**Versie:** 12 december 2026
+**Doel:** van de huidige preview naar een eigen domein waar het boek als
+pre-order besteld en betaald kan worden, met betrouwbare orderafhandeling.
 **Eigenaren:** Sietze (techniek, domein, hosting, deploys) en Iepe (inhoud,
-bedrijfsgegevens, boek, reviews, teams).
+bedrijfsgegevens, boek, citaten, nieuws).
 
 Dit plan is de masterchecklist. `docs/HANDOVER.md` blijft de technische
 naslag; dit document bepaalt de volgorde en wie wat doet.
+
+> **Update december 2026.** De decemberopdracht vervangt de pagina- en
+> menustructuur uit dit plan. Actueel zijn:
+>
+> - Menu: Home · Het boek · Wat anderen zeggen · In het nieuws · Over Iepe ·
+>   Contact, met een bestelknop.
+> - Routes: `/`, `/het-boek`, `/wat-anderen-zeggen`, `/in-het-nieuws`,
+>   `/over-iepe`, `/contact`, `/bestellen`, `/bestellen/bedankt` en de
+>   juridische pagina's. `/de-aanpak`, `/werkbladen`, `/impactscan`,
+>   `/voor-teams`, `/reviews` en `/ervaringen` vervallen en verwijzen door.
+> - Geen openbare werkbladen of ervaringenformulier. De werkbladaanvraag staat
+>   verborgen achter flags en is pas actief na goedkeuring van Iepe.
+> - Het boek is een pre-order: bestellen vanaf 20 december 2026, presentatie
+>   op 1 februari 2027, verwachte verzending vanaf 2 februari 2027.
+> - Nieuws is voorbereid in `src/content/news.json` en `.pages.yml`, maar
+>   verborgen tot het eerste echte bericht.
+>
+> Waar dit plan hieronder nog spreekt over de aanpak, werkbladen, ervaringen of
+> het oude menu, geldt de decemberversie. Zie
+> [WIJZIGPLAN-2026-12.md](WIJZIGPLAN-2026-12.md) en
+> [CHANGELOG-2026-12.md](CHANGELOG-2026-12.md).
 
 ---
 

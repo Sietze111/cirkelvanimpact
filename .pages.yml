@@ -1,0 +1,73 @@
+# Pages CMS configuratie — De Cirkel van Impact
+#
+# Hiermee beheert Iepe de berichten op /in-het-nieuws zonder code aan te raken.
+# De pagina blijft uit het menu en de sitemap zolang er geen gepubliceerd
+# bericht is. Zet een bericht pas op "Gepubliceerd" als het echt klaar is.
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: news
+    label: In het nieuws
+    type: file
+    path: src/content/news.json
+    format: json
+    fields:
+      - name: items
+        label: Berichten
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Unieke sleutel
+            type: string
+            required: true
+            description: Bijvoorbeeld boekpresentatie-2027. Niet meer wijzigen na publicatie.
+          - name: date
+            label: Datum
+            type: date
+            required: true
+            options:
+              format: YYYY-MM-DD
+          - name: title
+            label: Titel
+            type: string
+            required: true
+          - name: excerpt
+            label: Korte tekst
+            type: text
+            required: true
+          - name: kind
+            label: Soort bericht
+            type: select
+            required: true
+            options:
+              values:
+                - value: nieuws
+                  label: Nieuws
+                - value: artikel
+                  label: Artikel of interview
+                - value: lezing
+                  label: Lezing of presentatie
+          - name: image
+            label: Afbeelding
+            type: image
+            description: Optioneel. Ligt in public/images.
+          - name: imageAlt
+            label: Beschrijving van de afbeelding
+            type: string
+          - name: url
+            label: Link
+            type: string
+            description: Optioneel. Een externe URL of een pad binnen deze site.
+          - name: source
+            label: Bron
+            type: string
+            description: Optioneel. Naam van de krant, het blad of het podium.
+          - name: published
+            label: Gepubliceerd
+            type: boolean
+            default: false
+            description: Alleen aangevinkte berichten zijn openbaar.

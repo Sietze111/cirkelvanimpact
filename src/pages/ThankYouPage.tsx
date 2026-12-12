@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { formatPrice } from 'shared/commerce'
+import { formatPrice, orderDates } from 'shared/commerce'
 import type { OrderSummary } from 'shared/order'
 import { fetchOrderStatus, getLastOrder, type OrderStatus } from 'lib/checkout'
 import { track } from 'lib/analytics'
@@ -35,6 +35,8 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
 }
 
 function DemoConfirmation({ order }: { order: OrderSummary }) {
+  const dates = orderDates()
+
   return (
     <div className="mx-auto max-w-2xl">
       <div className="rounded-3xl border border-sand-300 bg-cream-100 p-5 text-sm leading-relaxed text-ink-700">
@@ -62,10 +64,15 @@ function DemoConfirmation({ order }: { order: OrderSummary }) {
             }`}
           />
           <SummaryRow label="Totaal" value={formatPrice(order.totalCents)} />
+          <SummaryRow label="Boekpresentatie" value={dates.presentation} />
+          <SummaryRow
+            label="Verwachte verzending"
+            value={`Vanaf ${dates.shipping}`}
+          />
         </dl>
         <p className="mt-4 text-sm text-ink-500">
-          Inclusief 9% btw en verzending binnen Nederland. Een bevestiging per
-          e-mail wordt in de live-omgeving verstuurd.
+          Inclusief 9% btw en verzending binnen Nederland. Dit is een pre-order;
+          een bevestiging per e-mail wordt in de live-omgeving verstuurd.
         </p>
       </div>
 
@@ -83,6 +90,7 @@ function DemoConfirmation({ order }: { order: OrderSummary }) {
 
 export default function ThankYouPage() {
   const [params] = useSearchParams()
+  const dates = orderDates()
   const demo = params.get('demo') === '1'
   const paymentId = params.get('id') ?? params.get('payment_id')
   const orderFromQuery = params.get('order')
@@ -162,7 +170,7 @@ export default function ThankYouPage() {
       return 'Een moment. We vragen de betaalstatus op bij Mollie.'
     }
     if (phase === 'paid') {
-      return 'Bedankt voor je bestelling. Je ontvangt een bevestiging per e-mail.'
+      return 'Bedankt voor je bestelling. Je ontvangt een bevestiging per e-mail met de presentatiedatum en de verwachte verzenddatum.'
     }
     if (phase === 'pending') {
       return 'Je bank heeft de betaling nog niet bevestigd. Meestal duurt dat niet lang.'
@@ -248,7 +256,8 @@ export default function ThankYouPage() {
                       <span className="font-display text-lg text-coral-700">
                         2
                       </span>
-                      We versturen het boek binnen twee werkdagen.
+                      De boekpresentatie is op {dates.presentation}. Daarna
+                      start de verwachte verzending, vanaf {dates.shipping}.
                     </li>
                     <li className="flex gap-3">
                       <span className="font-display text-lg text-coral-700">

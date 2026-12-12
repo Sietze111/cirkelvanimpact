@@ -11,20 +11,18 @@ echte JPEG en het iOS-icoon een echte PNG.
 | --- | --- | --- |
 | `book-cover.svg` | Hero, boekpagina, checkout, schema | Omslag: 1600 × 2240 px, JPG of WebP |
 | `portrait-iepe.svg` | Hero, homepage, Over Iepe | Portret: 1200 × 1500 px, JPG of WebP |
-| `paper-detail.svg` | Homepage, boekpagina | Sfeerbeeld: 1600 × 1067 px, JPG of WebP |
-| `workshop.svg` | Nog niet gekoppeld; reserve voor teams | 1600 × 1067 px, JPG of WebP |
+| `paper-detail.svg` | Boekpagina | Sfeerbeeld: 1600 × 1067 px, JPG of WebP |
 | `og-default.jpg` | Social preview | 1200 × 630 px, JPG |
 | `favicon.svg` | Browsericoon | SVG met vierkante viewBox |
 | `apple-touch-icon.png` | iOS-startscherm | 180 × 180 px, PNG |
 
-## Werkbladen en downloads
+## Nieuwsbeelden
 
-De werkbladen staan als configuratie in `src/content/worksheets.ts`. Zet een
-PDF in `public/downloads/` en verwijs ernaar met een pad als
-`/downloads/koerskaart.pdf`. Zolang `file` op `null` staat, toont de site "Nog
-niet beschikbaar" en is er geen actieve downloadknop. Gebruik leesbare
-Nederlandse bestandsnamen en toon pas een bestandsformaat of aantal pagina's
-als die informatie echt bekend is.
+Nieuwsberichten kunnen optioneel een afbeelding hebben. Zet die in
+`public/images/nieuws/` en verwijs ernaar vanuit `src/content/news.json` met een
+pad als `/images/nieuws/boekpresentatie.jpg`. Gebruik een liggend beeld
+(16:9), een beschrijvende alt-tekst en een bestandsgrootte onder 250 kB.
+Plaats alleen beeld dat je mag gebruiken en dat bij het bericht hoort.
 
 ## Zilveren boekomslag
 

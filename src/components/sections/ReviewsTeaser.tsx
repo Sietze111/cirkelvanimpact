@@ -9,19 +9,15 @@ export default function ReviewsTeaser() {
   if (items.length === 0) return null
 
   return (
-    <Section tone="white" ariaLabel="Reacties van lezers">
+    <Section tone="white" ariaLabel="Wat anderen zeggen">
       <Container>
-        <SectionHeading
-          eyebrow={reviewsContent.eyebrow}
-          title={reviewsContent.homeTitle}
-          align="center"
-        />
+        <SectionHeading title={reviewsContent.homeTitle} align="center" />
 
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {items.map((review) => (
             <figure
               key={review.id}
-              className="flex h-full flex-col rounded-3xl border border-ink-900/10 bg-white p-6"
+              className="flex h-full flex-col rounded-3xl border border-ink-900/10 bg-cream-50 p-6"
             >
               <span
                 aria-hidden="true"

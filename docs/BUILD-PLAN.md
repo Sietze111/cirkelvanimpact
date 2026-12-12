@@ -9,9 +9,12 @@
 
 > **Historisch document.** Dit is het oorspronkelijke bouwplan. De site is
 > inmiddels gebouwd en inhoudelijk bijgewerkt. Gebruik
-> [HANDOVER.md](HANDOVER.md) en [CONTENT-GUIDE.md](CONTENT-GUIDE.md) voor de
-> actuele routes, terminologie en werkwijze. Waar hier nog "De methode" of
-> `/de-methode` staat, geldt nu "De Cirkel" en `/de-cirkel`.
+> [HANDOVER.md](HANDOVER.md), [CONTENT-GUIDE.md](CONTENT-GUIDE.md) en
+> [WIJZIGPLAN-2026-12.md](WIJZIGPLAN-2026-12.md) voor de actuele routes,
+> terminologie en werkwijze. Waar hier nog "De methode", "De aanpak", reviews,
+> werkbladen of teams staan, geldt de decemberstructuur: Home, Het boek, Wat
+> anderen zeggen, In het nieuws, Over Iepe en Contact. De oude routes verwijzen
+> door.
 
 ---
 

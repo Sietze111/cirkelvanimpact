@@ -18,61 +18,109 @@
 
 [[redirects]]
   from = "/de-methode"
-  to = "/de-aanpak"
+  to = "/het-boek#de-cirkel"
   status = 301
   force = true
 
 [[redirects]]
   from = "/de-methode/"
-  to = "/de-aanpak"
+  to = "/het-boek#de-cirkel"
   status = 301
   force = true
 
 [[redirects]]
   from = "/de-cirkel"
-  to = "/de-aanpak"
+  to = "/het-boek#de-cirkel"
   status = 301
   force = true
 
 [[redirects]]
   from = "/de-cirkel/"
-  to = "/de-aanpak"
+  to = "/het-boek#de-cirkel"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de-aanpak"
+  to = "/het-boek#de-cirkel"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de-aanpak/"
+  to = "/het-boek#de-cirkel"
   status = 301
   force = true
 
 [[redirects]]
   from = "/werkbladen"
-  to = "/de-aanpak#werkbladen"
+  to = "/het-boek"
   status = 301
   force = true
 
 [[redirects]]
   from = "/werkbladen/"
-  to = "/de-aanpak#werkbladen"
+  to = "/het-boek"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/impactscan"
+  to = "/het-boek"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/impactscan/"
+  to = "/het-boek"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de-impactscan"
+  to = "/het-boek"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de-impactscan/"
+  to = "/het-boek"
   status = 301
   force = true
 
 [[redirects]]
   from = "/voor-teams"
-  to = "/de-aanpak#met-een-team"
+  to = "/contact?subject=Werksessie%20met%20een%20team"
   status = 301
   force = true
 
 [[redirects]]
   from = "/voor-teams/"
-  to = "/de-aanpak#met-een-team"
+  to = "/contact?subject=Werksessie%20met%20een%20team"
   status = 301
   force = true
 
 [[redirects]]
   from = "/reviews"
-  to = "/het-boek#reacties"
+  to = "/wat-anderen-zeggen"
   status = 301
   force = true
 
 [[redirects]]
   from = "/reviews/"
-  to = "/het-boek#reacties"
+  to = "/wat-anderen-zeggen"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ervaringen"
+  to = "/wat-anderen-zeggen"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ervaringen/"
+  to = "/wat-anderen-zeggen"
   status = 301
   force = true
 

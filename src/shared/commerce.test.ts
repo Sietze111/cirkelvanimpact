@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest'
 import {
   commerce,
   deliveryMessage,
+  formatDate,
   formatPrice,
   isOrderable,
+  orderDates,
   totalCents,
   vatBreakdown
 } from './commerce'
@@ -27,9 +29,16 @@ describe('commerce', () => {
     expect(totalCents(4)).toBe(12000)
   })
 
-  it('is orderable while the book is in stock', () => {
-    expect(commerce.stockStatus).toBe('in_stock')
+  it('is orderable as a pre-order', () => {
+    expect(commerce.stockStatus).toBe('preorder')
     expect(isOrderable()).toBe(true)
-    expect(deliveryMessage()).toContain('Op voorraad')
+    expect(deliveryMessage()).toContain('Pre-order')
+    expect(deliveryMessage()).toContain('2 februari 2027')
+  })
+
+  it('keeps the three order dates apart and readable', () => {
+    expect(formatDate(commerce.preorderOpensAt)).toBe('20 december 2026')
+    expect(orderDates().presentation).toBe('1 februari 2027')
+    expect(orderDates().shipping).toBe('2 februari 2027')
   })
 })

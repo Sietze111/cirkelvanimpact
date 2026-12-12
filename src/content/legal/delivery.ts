@@ -4,9 +4,16 @@ export const delivery: LegalContent = {
   slug: 'levering-en-retour',
   title: 'Levering en retour',
   intro:
-    'Alles over verzending, ontvangst en terugsturen van De Cirkel van Impact.',
-  updated: '25 oktober 2026',
+    'Alles over de pre-order, verzending, ontvangst en het terugsturen van De Cirkel van Impact.',
+  updated: '12 december 2026',
   sections: [
+    {
+      title: 'Pre-order',
+      paragraphs: [
+        'Het boek is nu als pre-order te bestellen. De boekpresentatie is op 1 februari 2027. De verwachte verzending start op 2 februari 2027.',
+        'Je besteldatum, de presentatiedatum en de verwachte verzenddatum staan los van elkaar. Je ontvangt een bevestiging met die drie momenten.'
+      ]
+    },
     {
       title: 'Verzending',
       paragraphs: [
@@ -17,8 +24,8 @@ export const delivery: LegalContent = {
     {
       title: 'Levertijd',
       paragraphs: [
-        'We proberen bestellingen binnen twee werkdagen te versturen. Daarna is het boek meestal binnen twee tot drie werkdagen bij je.',
-        'De actuele voorraad- en leverinformatie staat op de bestelpagina. Bij drukte of vakantie laten we het je vooraf weten.'
+        'De verwachte verzending start op 2 februari 2027, de dag na de boekpresentatie. Daarna is het boek meestal binnen twee tot drie werkdagen bij je.',
+        'De actuele informatie staat op de bestelpagina. Als de verwachte verzenddatum verschuift, laten we het je vooraf weten.'
       ]
     },
     {

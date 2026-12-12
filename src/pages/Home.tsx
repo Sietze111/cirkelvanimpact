@@ -2,12 +2,10 @@ import { seo } from 'content/seo'
 import Seo from 'components/seo/Seo'
 import Hero from 'components/sections/Hero'
 import ForWhom from 'components/sections/ForWhom'
-import CoreInsight from 'components/sections/CoreInsight'
-import CircleStrip from 'components/sections/CircleStrip'
-import PracticalUse from 'components/sections/PracticalUse'
+import Benefits from 'components/sections/Benefits'
 import ReviewsTeaser from 'components/sections/ReviewsTeaser'
 import AboutIepe from 'components/sections/AboutIepe'
-import FinalCta from 'components/sections/FinalCta'
+import OrderBlock from 'components/sections/OrderBlock'
 
 export default function Home() {
   return (
@@ -15,12 +13,10 @@ export default function Home() {
       <Seo {...seo.home} />
       <Hero />
       <ForWhom />
-      <CoreInsight />
-      <CircleStrip />
-      <PracticalUse />
+      <Benefits />
       <ReviewsTeaser />
       <AboutIepe />
-      <FinalCta />
+      <OrderBlock tone="white" />
     </>
   )
 }

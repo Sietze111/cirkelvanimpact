@@ -1,4 +1,4 @@
-﻿import { approach } from 'content/approach'
+﻿import { circle } from 'content/circle'
 
 const cx = 280
 const cy = 280
@@ -19,14 +19,11 @@ export default function CircleRing() {
     <svg
       viewBox="0 0 560 560"
       role="img"
-      aria-label="De Cirkel van Impact: zes onderdelen rondom beslissen als as"
+      aria-label={`${circle.title}: ${circle.description}`}
       className="h-auto w-full"
     >
-      <title>De Cirkel van Impact</title>
-      <desc>
-        Zes onderdelen rondom de as Beslissen: positioneren, vertalen,
-        organiseren, realiseren, monitoren en ontwikkelen.
-      </desc>
+      <title>{circle.title}</title>
+      <desc>{circle.description}</desc>
 
       <circle cx={cx} cy={cy} r="214" fill="#F8F2E8" opacity="0.55" />
       <circle
@@ -58,7 +55,7 @@ export default function CircleRing() {
         opacity="0.45"
       />
 
-      {approach.ring.steps.map((step, index) => {
+      {circle.labels.map((name, index) => {
         const node = polar(nodeRadius, index)
         const label = polar(labelRadius, index)
         const anchor =
@@ -71,7 +68,7 @@ export default function CircleRing() {
               : label.x
 
         return (
-          <g key={step.name}>
+          <g key={name}>
             <circle
               cx={node.x}
               cy={node.y}
@@ -100,7 +97,7 @@ export default function CircleRing() {
               fill="#1C2421"
               fontFamily="Inter Variable, system-ui, sans-serif"
             >
-              {step.name}
+              {name}
             </text>
           </g>
         )
@@ -116,7 +113,7 @@ export default function CircleRing() {
         fill="#FDFBF7"
         fontFamily="Fraunces Variable, Georgia, serif"
       >
-        Beslissen
+        {circle.axis.name}
       </text>
       <text
         x={cx}
@@ -127,7 +124,7 @@ export default function CircleRing() {
         opacity="0.75"
         fontFamily="Inter Variable, system-ui, sans-serif"
       >
-        de as
+        {circle.axis.note}
       </text>
     </svg>
   )
